@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Гісторыя беларускай дзяржаўнасці — 78 білетаў</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #161b26;
+      --text-muted: #5b667a;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.14);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.15);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.13);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --nav-h: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141e;
+      --surface: #171f2e;
+      --surface-2: #1f2a3d;
+      --text: #edf2f7;
+      --text-muted: #98a6bd;
+      --border: #2a364d;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-h) + 20px);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Subject Switcher */
+    .subject-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .subj-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .subj-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px var(--primary-soft);
+    }
+
+    /* Physics Formula Block */
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    .formula-box sub, .formula-box sup {
+      font-size: 0.76em;
+      line-height: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Progress */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-learned {
+      background: var(--green);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .bar-progress {
+      background: var(--amber);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .mini-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Search & Filters */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      padding: 4px 8px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Ticket List */
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    }
+
+    .ticket-card:active {
+      transform: scale(0.985);
+    }
+
+    .ticket-num {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ticket-card.status-learned .ticket-num {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .ticket-card.status-progress .ticket-num {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .ticket-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ticket-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-new { background: var(--surface-2); color: var(--text-muted); }
+    .badge-progress { background: var(--amber-soft); color: var(--amber); }
+    .badge-learned { background: var(--green-soft); color: var(--green); }
+
+    /* Study View */
+    .study-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .btn-red {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .btn-block { width: 100%; }
+
+    .study-question {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.38;
+      margin: 8px 0 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .study-text {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .study-text p {
+      margin: 0 0 10px;
+    }
+    .study-text p:last-child { margin-bottom: 0; }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .term-tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .status-btn {
+      padding: 12px 6px;
+      font-size: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .status-btn.selected-learned { background: var(--green); border-color: var(--green); color: #fff; }
+    .status-btn.selected-progress { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .status-btn.selected-new { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Quiz Mode */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-q {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-bottom: 16px;
+    }
+
+    .flashcard-a {
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .flashcard-a.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .mcq-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      margin-bottom: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-option.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .mcq-option.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Stats View */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item .nav-ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    /* Custom Modal / Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 16px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    select.select-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div id="brandTitle" class="brand-title">Гісторыя беларускай дзяржаўнасці</div>
+      <div id="brandSub" class="brand-sub">Выкладчык Кузьміч В.М. • 78 білетаў • Офлайн</div>
+    </div>
+    <button id="themeToggle" class="icon-btn" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <!-- Subject Switcher (always visible at top of main content) -->
+    <div class="subject-switch" id="subjectSwitch">
+      <button class="subj-btn active" data-subject="history">📜 Гісторыя (78)</button>
+      <button class="subj-btn" data-subject="physics">⚛️ Физика (24)</button>
+    </div>
+
+    <!-- VIEW: HOME (Tickets List) -->
+    <section id="view-home" class="view active">
+      <!-- Progress Card -->
+      <div class="card">
+        <div class="progress-head">
+          <div class="progress-title">Общий прогресс</div>
+          <div id="progressText" class="progress-count">0 / 78 (0%)</div>
+        </div>
+        <div class="progress-track">
+          <div id="barLearned" class="bar-learned" style="width:0%"></div>
+          <div id="barProgress" class="bar-progress" style="width:0%"></div>
+        </div>
+        <div class="mini-stats">
+          <span><span class="dot" style="background:var(--green)"></span>Выучено: <strong id="countLearned">0</strong></span>
+          <span><span class="dot" style="background:var(--amber)"></span>В процессе: <strong id="countProgress">0</strong></span>
+          <span><span class="dot" style="background:var(--border)"></span>Не выучено: <strong id="countNew">78</strong></span>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Поиск по номеру, теме или термину..." autocomplete="off" />
+        <button id="clearSearch" class="clear-search" type="button" aria-label="Очистить поиск">×</button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters" id="filterBar">
+        <button class="chip active" data-filter="all">Все (78)</button>
+        <button class="chip" data-filter="new">Не выучено</button>
+        <button class="chip" data-filter="progress">В процессе</button>
+        <button class="chip" data-filter="learned">Выучено</button>
+      </div>
+
+      <!-- Tickets List -->
+      <div id="ticketList" class="ticket-list"></div>
+    </section>
+
+    <!-- VIEW: STUDY (Single Ticket) -->
+    <section id="view-study" class="view">
+      <div class="study-topbar">
+        <button id="backToListBtn" class="btn">← Назад</button>
+        <span id="studyBadge" class="badge badge-new">Не выучено</span>
+      </div>
+
+      <div class="card">
+        <div id="studyNum" class="section-label">Билет № 1</div>
+        <h1 id="studyTitle" class="study-question"></h1>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Краткий конспект</div>
+        <div id="studySummary" class="study-text"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Ключевые даты / термины / формулы</div>
+        <div id="studyTerms" class="tags-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Оцените, как вы знаете билет</div>
+        <div class="status-grid">
+          <button id="markLearnedBtn" class="status-btn" data-status="learned">
+            <span style="font-size:18px;">✅</span>
+            <span>Выучил</span>
+          </button>
+          <button id="markProgressBtn" class="status-btn" data-status="progress">
+            <span style="font-size:18px;">🔁</span>
+            <span>Повторить</span>
+          </button>
+          <button id="markNewBtn" class="status-btn" data-status="new">
+            <span style="font-size:18px;">❌</span>
+            <span>Не знаю</span>
+          </button>
+        </div>
+        <button id="quizThisTicketBtn" class="btn btn-primary btn-block" style="margin-top:12px;">
+          ✅ Проверить этот билет
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button id="prevTicketBtn" class="btn">← Предыдущий</button>
+        <button id="nextTicketBtn" class="btn">Следующий →</button>
+      </div>
+    </section>
+
+    <!-- VIEW: QUIZ (Flashcards & MCQ) -->
+    <section id="view-quiz" class="view">
+      <div class="card">
+        <div class="section-label">Режим проверки</div>
+        <div class="mode-switch">
+          <button id="modeFlashBtn" class="btn btn-primary">🗂 Флэш-карты</button>
+          <button id="modeMcqBtn" class="btn">📝 Тест (выбор)</button>
+        </div>
+
+        <label class="section-label" for="quizScope" style="display:block; margin-top:10px;">Какие билеты проверять</label>
+        <select id="quizScope" class="select-input">
+          <option value="all">Все 78 вопросов (случайный порядок)</option>
+          <option value="unlearned">Только невыученные</option>
+          <option value="progress">Только «В процессе / Повторить»</option>
+          <option value="single">Один выбранный билет</option>
+        </select>
+
+        <div id="quizSingleWrap" style="margin-top:10px; display:none;">
+          <select id="quizSingleSelect" class="select-input"></select>
+        </div>
+
+        <button id="startQuizBtn" class="btn btn-block" style="margin-top:10px;">🔀 Перемешать / Начать заново</button>
+      </div>
+
+      <div id="quizEmpty" class="card empty-state" style="display:none;">
+        В выбранной категории пока нет билетов. Измените фильтр выше.
+      </div>
+
+      <!-- Flashcard Mode -->
+      <div id="flashcardArea" style="display:none;">
+        <div class="quiz-meta">
+          <span id="flashCounter">Карта 1 / 78</span>
+          <span id="flashTicketTag">Билет № 1</span>
+        </div>
+        <div class="flashcard">
+          <div>
+            <div class="section-label">Вопрос</div>
+            <div id="flashQuestion" class="flashcard-q"></div>
+          </div>
+
+          <button id="revealAnswerBtn" class="btn btn-primary btn-block">Показать ответ</button>
+
+          <div id="flashAnswer" class="flashcard-a">
+            <div class="section-label">Ответ / конспект</div>
+            <div id="flashSummary" class="study-text" style="font-size:14px; margin-bottom:10px;"></div>
+            <div id="flashTerms" class="tags-wrap" style="margin-bottom:14px;"></div>
+
+            <div class="status-grid">
+              <button id="flashRateLearned" class="btn btn-green" style="font-size:13px; padding:10px 4px;">✅ Выучил</button>
+              <button id="flashRateProgress" class="btn btn-amber" style="font-size:13px; padding:10px 4px;">🔁 Повторить</button>
+              <button id="flashRateNew" class="btn btn-red" style="font-size:13px; padding:10px 4px;">❌ Не знаю</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCQ Mode -->
+      <div id="mcqArea" style="display:none;">
+        <div class="quiz-meta">
+          <span id="mcqCounter">Вопрос 1 / 78</span>
+          <span id="mcqScore">Счёт: 0</span>
+        </div>
+        <div class="card">
+          <div id="mcqTag" class="section-label">Определите билет</div>
+          <div id="mcqPrompt" class="flashcard-q" style="font-size:16px;"></div>
+          <div id="mcqOptions"></div>
+          <div id="mcqFeedback" style="font-size:14px; font-weight:700; margin-top:8px;"></div>
+          <button id="mcqNextBtn" class="btn btn-primary btn-block" style="margin-top:12px; display:none;">Следующий вопрос →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: STATS -->
+    <section id="view-stats" class="view">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statLearned" class="stat-val" style="color:var(--green)">0</div>
+          <div class="stat-lbl">Выучено</div>
+        </div>
+        <div class="stat-box">
+          <div id="statProgress" class="stat-val" style="color:var(--amber)">0</div>
+          <div class="stat-lbl">В процессе</div>
+        </div>
+        <div class="stat-box">
+          <div id="statNew" class="stat-val" style="color:var(--text-muted)">78</div>
+          <div class="stat-lbl">Не выучено</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Информация о предмете</div>
+        <div id="examInfoText" class="study-text" style="font-size:14px;">
+          <p><strong>Дисциплина:</strong> История белорусской государственности (Гісторыя беларускай дзяржаўнасці)</p>
+          <p><strong>Преподаватель:</strong> Кузьміч В.М.</p>
+          <p><strong>Утверждено:</strong> заседанием кафедры 05.11.2026, Протокол № 9</p>
+          <p><strong>Всего вопросов:</strong> 78 билетов</p>
+          <p><strong>Офлайн-режим:</strong> Все данные и ваш прогресс хранятся локально в браузере телефона (localStorage). Интернет не требуется.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Экспорт / Импорт прогресса</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+          Если браузер или Telegram сбрасывает память — скопируйте код прогресса и сохраните в заметках.
+        </div>
+        <div class="nav-row" style="margin-top:0; margin-bottom:8px;">
+          <button id="exportProgressBtn" class="btn">📋 Экспорт</button>
+          <button id="importProgressBtn" class="btn">📥 Импорт</button>
+        </div>
+        <textarea id="transferBox" class="search-input" rows="2" placeholder="Код прогресса появится здесь или вставьте его для импорта..." style="font-size:12px; padding:10px; display:none;"></textarea>
+        <button id="applyImportBtn" class="btn btn-primary btn-block" style="margin-top:8px; display:none;">Применить импорт</button>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Быстрые действия</div>
+        <button id="randomStudyBtn" class="btn btn-primary btn-block" style="margin-bottom:10px;">
+          🎲 Открыть случайный билет
+        </button>
+        <button id="resetProgressBtn" class="btn btn-red btn-block">
+          🗑 Сбросить прогресс этого предмета
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home">
+      <span class="nav-ico">📚</span>
+      <span>Билеты</span>
+    </button>
+    <button class="nav-item" data-view="quiz">
+      <span class="nav-ico">✅</span>
+      <span>Проверка</span>
+    </button>
+    <button class="nav-item" data-view="stats">
+      <span class="nav-ico">📊</span>
+      <span>Статистика</span>
+    </button>
+  </nav>
+
+  <!-- Custom Confirm Modal (no alert/confirm) -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size:16px; font-weight:800; margin-bottom:8px;">Сбросить прогресс?</div>
+      <div id="confirmModalText" style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">
+        Все отметки «Выучено» и «В процессе» по текущему предмету будут очищены.
+      </div>
+      <div class="nav-row" style="margin-top:0;">
+        <button id="cancelResetBtn" class="btn">Отмена</button>
+        <button id="confirmResetBtn" class="btn btn-red">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Полная база из 78 экзаменационных билетов с точными названиями на белорусском языке
+    const TICKETS = [
+      {
+        id: 1,
+        title: "Паняцце дзяржавы і дзяржаўнасці. Асноўныя канцэпцыі паходжання дзяржавы. Прыкметы дзяржавы.",
+        summary: [
+          "Государство — суверенная политико-территориальная организация общества, обладающая публичной властью, аппаратом управления и правом монопольно издавать законы. Государственность — более широкое понятие, включающее историческую преемственность, политическую культуру, традиции управления и самосознание народа.",
+          "Основные концепции происхождения: теологическая (божественная воля), патриархальная (разрастание семьи), договорная (общественный договор — Гоббс, Локк, Руссо), теория насилия (завоевания), социально-экономическая / марксистская (классы и частная собственность), ирригационная.",
+          "Признаки государства: единая территория, население, суверенитет, публичная власть, система права, налоги и сборы, армия/силовые органы, государственная символика."
+        ],
+        terms: ["Суверенитет", "Теория общественного договора", "Публичная власть", "Государственность", "Налоги и право"]
+      },
+      {
+        id: 2,
+        title: "Этапы станаўлення і развіцця беларускай дзяржаўнасці, іх характарыстыка.",
+        summary: [
+          "Выделяют исторические (дореволюционные) и национальные (с XX в.) формы белорусской государственности.",
+          "Основные этапы: 1) Древнерусский (IX–XIII вв.) — Полоцкое и Туровское княжества, первые центры власти; 2) ВКЛ (сер. XIII – XVI в.) и Речь Посполитая (1569–1795 гг.) — полиэтническая держава, Статуты ВКЛ; 3) В составе Российской империи (конец XVIII – 1917 г.) — потеря автономии, но формирование национальной идеи.",
+          "4) Национальный этап (с 1917 г.): попытка БНР (1918 г.), создание БССР (1919 г., в СССР с 1922 г.) — реальная государственность, воссоединение 1939 г.; 5) Суверенная Республика Беларусь (с 1990–1991 гг., Конституция 1994 г.)."
+        ],
+        terms: ["Исторические формы", "Национальные формы", "Полоцкое княжество", "ВКЛ", "БССР (1919)", "Республика Беларусь (1991)"]
+      },
+      {
+        id: 3,
+        title: "Родаплемянное грамадства. Племянныя княжанні ўсходніх славян. Старажытная Русь.",
+        summary: [
+          "Первобытный строй эволюционировал от родовой общины к соседской. Развитие земледелия и торговли привело к выделению знати (князья, дружина) и появлению союзов племён (VIII–IX вв.).",
+          "На территории Беларуси жили три основных восточнославянских союза племён: кривичи (полоцкие), дреговичи (на юге, бассейн Припяти) и радимичи (восток, бассейн Сожа).",
+          "Во второй половине IX в. сложилось государство Древняя Русь (Киевская Русь) с центром в Киеве (династия Рюриковичей), ключевую роль в экономике играл путь «из варяг в греки»."
+        ],
+        terms: ["Кривичи", "Дреговичи", "Радимичи", "Путь «из варяг в греки»", "Рюриковичи", "IX век"]
+      },
+      {
+        id: 4,
+        title: "Агульныя рысы і асаблівасці развіцця Полацкага і Тураўскага княстваў. Палітычная раздробленасць на тэрыторыі Беларусі.",
+        summary: [
+          "Общее: оба княжества возникли на торговых путях (Зап. Двина и Припять), имели монархическую власть с элементами вечевого строя, приняли христианство, пострадали от междоусобиц XII–XIII вв.",
+          "Полоцкое княжество (первое упоминание Полоцка — 862 г., первый известный князь Рогволод) раньше обособилось от Киева, имело собственную династию Изяславичей; расцвет при Всеславе Чародее (1044–1101 гг., постройка Софийского собора).",
+          "Туровское княжество (упоминание Турова — 980 г., князь Тур) дольше зависело от Киева (правили сыновья киевского князя, позже Юрьевичи), стало центром духовной культуры (Кирилл Туровский). Политическая раздробленность (XII–XIII вв.) ослабила земли перед внешними угрозами."
+        ],
+        terms: ["862 г. — Полоцк", "980 г. — Туров", "Рогволод", "Всеслав Чародей", "Кирилл Туровский", "Политическая раздробленность"]
+      },
+      {
+        id: 5,
+        title: "Хрышчэнне Русі як фактар цывілізацыйнага выбару.",
+        summary: [
+          "В 988 г. киевский князь Владимир Святославич принял христианство по византийскому (православному) образцу и крестил Русь. В Беларуси появились епархии: Полоцкая (992 г.) и Туровская (1005 г.).",
+          "Цивилизационный выбор сблизил восточных славян с Византией — культурным и экономическим центром мира, укрепил центральную власть и авторитет страны в Европе.",
+          "Значение для Беларуси: распространение письменности и книжности, развитие каменного зодчества (Софийский собор в Полоцке), иконописи, просветительской деятельности Евфросинии Полоцкой и Кирилла Туровского."
+        ],
+        terms: ["988 г.", "Князь Владимир", "Полоцкая епархия (992)", "Туровская епархия (1005)", "Евфросиния Полоцкая"]
+      },
+      {
+        id: 6,
+        title: "Беларускія землі ў сістэме міжнародных адносін у ІХ-ХІІІ стст.",
+        summary: [
+          "Географическое положение делало белорусские земли связующим звеном между Балтийским и Чёрным морями. Полоцк поддерживал торговые и дипломатические связи с Византией, Скандинавией, Германией (Ригой), соседними русскими и балтскими землями.",
+          "В XIII в. резко возросла угроза с двух сторон: на северо-западе — экспансия немецких крестоносцев (Орден меченосцев, Тевтонский орден, основание Риги в 1201 г.), на востоке и юге — монголо-татарское нашествие (1237–1242 гг.).",
+          "Полоцкие и туровские земли избежали прямого долгого ига, однако внешняя опасность ускорила объединение белорусских и балтских земель в новое государство — ВКЛ."
+        ],
+        terms: ["1201 г. — Рига", "Крестоносцы", "Торговые договоры", "Монголо-татарское нашествие", "XIII век"]
+      },
+      {
+        id: 7,
+        title: "Прычыны і ўмовы ўтварэння ВКЛ. Гістарыяграфічныя канцэпцыі ўзнікнення ВКЛ.",
+        summary: [
+          "Причины образования ВКЛ (середина XIII в.): необходимость защиты от крестоносцев и Золотой Орды, ослабление Руси из-за раздробленности, развитие экономических связей между балтскими и белорусскими землями.",
+          "Центром объединения стало Новогрудское княжество, где около 1240-х гг. князем стал Миндовг (коронован в 1253 г.).",
+          "Историографические концепции: 1) «Литовская» (ВКЛ создали балты, завоевав славян); 2) «Белорусская» (М. Ермолович — ВКЛ как белорусское государство с центром в Новогрудке); 3) «Белорусско-литовская» (современная научная — результат мирного союза балтской и славянской знати)."
+        ],
+        terms: ["Новогрудок", "Миндовг (1253)", "Литовская концепция", "Белорусская концепция", "Симбиоз балтов и славян"]
+      },
+      {
+        id: 8,
+        title: "Пашырэнне тэрыторыі ВКЛ. Адносіны з Тэўтонскім Ордэнам і Залатой Ардой.",
+        summary: [
+          "При князьях Витене, Гедимине (1316–1341), Ольгерде (1345–1377) и Витовте (1392–1430) ВКЛ расширилось «от моря до моря» — в основном путём мирных договоров, династических браков и защиты от ордынцев.",
+          "Борьба с Золотой Ордой: победа Ольгерда в битве на Синих Водах (1362 г.) освободила большую часть Украины и юг Беларуси от зависимости.",
+          "Борьба с Тевтонским орденом завершилась разгромом крестоносцев в Грюнвальдской битве (15 июля 1410 г.) объединёнными силами ВКЛ (Витовт) и Польши (Ягайло). Опасность крестоносцев была ликвидирована."
+        ],
+        terms: ["Гедимин", "Ольгерд", "Синие Воды (1362)", "Витовт", "Грюнвальд (15.07.1410)"]
+      },
+      {
+        id: 9,
+        title: "Беларускія землі ў палітычным, сацыяльна-эканамічным жыцці ВКЛ. Магдэбургскае права ў беларускіх гарадах.",
+        summary: [
+          "Белорусские земли составляли основу ВКЛ по территории, населению и экономике. Старобелорусский язык был государственным языком, на нём написаны Статуты ВКЛ (1529, 1566, 1588 гг.).",
+          "Магдебургское право — система городского самоуправления, освобождавшая города от власти феодалов и наместников. Органом управления был магистрат (рада + лава) во главе с войтом (назначался князем) и бурмистрами.",
+          "Первым белорусским городом с магдебургским правом стал Брест (1390 г.), затем Гродно (1391/1496), Полоцк (1498), Минск (1499). Оно способствовало росту ремёсел, торговли и появлению цехов."
+        ],
+        terms: ["Магдебургское право", "Брест (1390)", "Минск (1499)", "Магистрат и войт", "Статуты ВКЛ (1529, 1566, 1588)"]
+      },
+      {
+        id: 10,
+        title: "Крэўская унія і яе наступствы.",
+        summary: [
+          "Кревская уния подписана 14 августа 1385 г. в Кревском замке. Великий князь литовский Ягайло обязался принять католичество, крестить языческую Литву, жениться на польской королеве Ядвиге и стать королём Польши, «присоединив» земли ВКЛ к Короне.",
+          "Причины: совместная угроза Тевтонского ордена и династический кризис в Польше. Против ликвидации самостоятельности ВКЛ выступил князь Витовт (Островское соглашение 1392 г. — Витовт стал великим князем).",
+          "Последствия: объединение сил против крестоносцев (победа при Грюнвальде), распространение католичества в Литве, рост привилегий шляхты-католиков и постепенное усиление польского влияния."
+        ],
+        terms: ["14 августа 1385 г.", "Ягайло и Ядвига", "Островское соглашение (1392)", "Католицизм", "Витовт"]
+      },
+      {
+        id: 11,
+        title: "Прававое і палітычнае значэнне Люблінскай уніі.",
+        summary: [
+          "Подписана 1 июля 1569 г. в Люблине. Объединила Королевство Польское и ВКЛ в единое федеративное государство — Речь Посполитую Обоих Народов.",
+          "Условия: единый избираемый король, общий сейм, единая внешняя политика и монета. Однако ВКЛ сохраняло своё войско, казну, правительство (уряды), суд, законодательство (Статуты) и печать. К Польше отошли украинские земли.",
+          "Значение: с одной стороны, союз спас ВКЛ в ходе Ливонской войны; с другой — усилилась полонизация белорусской шляхты и её уравнивание в правах с польской."
+        ],
+        terms: ["1 июля 1569 г.", "Речь Посполитая", "Общий сейм и король", "Сохранение Статута и армии ВКЛ", "Ливонская война"]
+      },
+      {
+        id: 12,
+        title: "Становішча беларускіх земляў у складзе Рэчы Паспалітай. Паланізацыя як фактар палітычнага, культурнага і грамадскага жыцця. \"Шляхецкая дэмакратыя\".",
+        summary: [
+          "«Шляхетская демократия» — политический строй, при котором вся власть принадлежала дворянству (шляхте), избирающему короля. Принцип «liberum veto» (право одного депутата сорвать сейм) позже привёл к параличу власти.",
+          "Брестская церковная уния 1596 г. создала униатскую (греко-католическую) церковь, расколов православное общество.",
+          "Полонизация усилилась в XVII в.: в 1696 г. польский язык заменил старобелорусский в делопроизводстве ВКЛ, шляхта переходила в католичество и усваивала польскую культуру. Экономика опиралась на фольварочно-барщинную систему."
+        ],
+        terms: ["Шляхетская демократия", "Liberum veto", "Брестская уния (1596)", "Полонизация", "1696 г. — запрет старобел. языка"]
+      },
+      {
+        id: 13,
+        title: "Беларусь у войнах Рэчы Паспалітай.",
+        summary: [
+          "В XVI–XVIII вв. территория Беларуси постоянно становилась ареной разрушительных войн: Ливонской (1558–1583), войн с Россией (1654–1667 — «Кровавый потоп», погибла почти половина населения), со Швецией.",
+          "Северная война (1700–1721 гг.): сражение при Лесной (1708 г.) стало «матерью Полтавской битвы». В ходе войн разрушались города, падало население и ремесло.",
+          "Постоянные войны и вмешательство соседних держав (России, Пруссии, Австрии) окончательно ослабили экономику и суверенитет Речи Посполитой."
+        ],
+        terms: ["Ливонская война (1558–1583)", "Война 1654–1667 гг.", "Северная война (1700–1721)", "Битва при Лесной (1708)"]
+      },
+      {
+        id: 14,
+        title: "Крызіс палітычнай сістэмы і раздзелы Рэчы Паспалітай.",
+        summary: [
+          "Внутренний кризис: анархия шляхетской демократии, злоупотребление «liberum veto», религиозный раскол (диссидентский вопрос), экономический упадок. Попытка реформ — Конституция 3 мая 1791 г. — оказалась запоздалой.",
+          "Произошло три раздела Речи Посполитой между Россией, Пруссией и Австрией: 1-й (1772 г., восточная Беларусь), 2-й (1793 г., центральная Беларусь с Минском), 3-й (1795 г., западная Беларусь — исчезновение государства).",
+          "Восстание под руководством Тадеуша Костюшко (1794 г.) пыталось спасти страну, но потерпело поражение. Все белорусские земли вошли в состав Российской империи."
+        ],
+        terms: ["1772 г. — 1-й раздел", "1793 г. — 2-й раздел", "1795 г. — 3-й раздел", "Конституция 3 мая 1791 г.", "Тадеуш Костюшко (1794)"]
+      },
+      {
+        id: 15,
+        title: "Змены ў грамадска-палітычным жыцці на тэрыторыі Беларусі ў канцы XVIII - пачатку ХІХ стст.",
+        summary: [
+          "После разделов в Беларуси ввели российское административное деление (губернии и уезды), подати и рекрутскую повинность. Российская власть стремилась интегрировать край, сохраняя сословные права лояльной шляхты.",
+          "Отечественная война 1812 г. нанесла огромный урон Беларуси (битва на Березине, разгром армии Наполеона). Часть шляхты надеялась на восстановление ВКЛ с помощью Наполеона.",
+          "В начале XIX в. усилилось просвещение (Виленский университет), появились тайные студенческие общества (филоматы и филареты)."
+        ],
+        terms: ["Губернии и уезды", "Война 1812 г.", "Березина", "Филоматы и филареты", "Виленский университет"]
+      },
+      {
+        id: 16,
+        title: "Паўстанні 1830-1831 і 1863-1864 гг. на тэрыторыі Беларусі.",
+        summary: [
+          "Восстание 1830–1831 гг. («Листопадовское»): шляхетское выступление за восстановление Речи Посполитой в границах 1772 г. После подавления закрыт Виленский университет (1832), отменён Статут ВКЛ (1840), ликвидирована уния (Полоцкий собор 1839 г.).",
+          "Восстание 1863–1864 гг.: в Беларуси и Литве его возглавил Кастусь Калиновский («Мужыцкая праўда»). Требовал ликвидации сословий, земли крестьянам и самостоятельности народа. Подавлено генерал-губернатором М.Н. Муравьёвым.",
+          "Итог: власти пошли на уступки крестьянам (обязательный выкуп земли, снижение выкупных платежей), но усилили русификацию."
+        ],
+        terms: ["1830–1831 гг.", "1839 г. — Полоцкий собор", "1840 г. — отмена Статута", "Кастусь Калиновский (1863–1864)", "«Мужыцкая праўда»"]
+      },
+      {
+        id: 17,
+        title: "Асаблівасці эканамічнага развіцця Беларусі. Правядзенне \"Вялікіх рэформаў\" у другой палове ХІХ ст.",
+        summary: [
+          "Главной реформой стала отмена крепостного права (19 февраля 1861 г., Александр II). Крестьяне получили личную свободу, но землю приходилось выкупать; сохранялись пережитки феодализма.",
+          "Другие «Великие реформы» в Беларуси проводились с ограничениями: судебная (1864), городская (1870), военная (1874 — всеобщая воинская повинность), земская (в Беларуси введена лишь в 1911 г. в восточных губерниях).",
+          "Экономика активно развивалась по капиталистическому пути: строительство железных дорог (Петербурго-Варшавская, Московско-Брестская), рост фабрик, деревообработки, спиртокурен."
+        ],
+        terms: ["19 февраля 1861 г.", "Александр II", "Выкупные платежи", "Военная реформа (1874)", "Железные дороги"]
+      },
+      {
+        id: 18,
+        title: "Заходнерусізм і краёвасць. Фарміраванне беларускай нацыянальнай ідэі. Часопіс \"Гоман\" і дзейнасць беларускіх народнікаў.",
+        summary: [
+          "Западнорусизм — течение, считавшее белорусов частью единого русского народа (М. Коялович), но изучавшее историю и этнографию края.",
+          "Краёвость — идея политического единства жителей исторической Литвы и Беларуси (поляков, белорусов, литовцев) ради автономии края.",
+          "В 1884 г. белорусские народники издали нелегальный журнал «Гоман» (Петербург), где впервые научно обосновали существование самостоятельной белорусской нации и право на автономию в федеративной России."
+        ],
+        terms: ["Западнорусизм", "Краёвость", "Народники", "Журнал «Гоман» (1884)", "Национальная идея"]
+      },
+      {
+        id: 19,
+        title: "Рэвалюцыя 1905-1907 гг. у Беларусі.",
+        summary: [
+          "Причины: аграрный вопрос (малоземелье), тяжёлые условия рабочих, отсутствие демократических свобод, поражение в русско-японской войне. Началась после «Кровавого воскресенья» 9 января 1905 г.",
+          "Манифест 17 октября 1905 г. провозгласил свободы и создал Государственную Думу. В Беларуси проходили стачки (Курловский расстрел в Минске — 18 окт. 1905 г.), крестьянские волнения, аграрные реформы П.А. Столыпина (1906 г.).",
+          "Важный итог: легализация белорусской печати — выход газет «Наша доля» (1906) и «Наша ніва» (1906–1915)."
+        ],
+        terms: ["1905–1907 гг.", "Манифест 17 октября", "Курловский расстрел", "Столыпинская реформа", "«Наша ніва» (1906)"]
+      },
+      {
+        id: 20,
+        title: "Нацыянальна-культурны рух у пачатку ХХ ст. і яго ўплыў на працэсы дзяржаўнага будаўніцтва.",
+        summary: [
+          "Начало XX в. — период «нашенивского» возрождения. Вокруг газеты «Наша ніва» (Янка Купала, Якуб Колас, Максим Богданович, Вацлав Ластовский, братья Луцкевичи) сплотилась национальная интеллигенция.",
+          "В 1902 г. создана первая белорусская политическая партия — Белорусская социалистическая громада (БСГ), выдвинувшая требование автономии Беларуси.",
+          "Деятели движения пробудили национальное самосознание, заложили основы литературного языка и сформировали политическую элиту для будущей государственности."
+        ],
+        terms: ["БСГ (1902)", "«Наша ніва»", "Янка Купала", "Якуб Колас", "Максим Богданович"]
+      },
+      {
+        id: 21,
+        title: "Першая сусветная вайна і актывізацыя беларускага нацыянальнага руху.",
+        summary: [
+          "В 1914 г. Беларусь стала прифронтовой зоной. В 1915 г. немецкие войска заняли западную часть Беларуси (линия фронта Двинск–Барановичи–Пинск). Свыше 1 млн жителей стали беженцами.",
+          "На оккупированной территории немцы разрешили открытие белорусских школ и газет («Гоман», 1916). Возникли идеи создания белорусско-литовского государства (Конфедерация ВКЛ).",
+          "Война резко обострила социальный кризис и подтолкнула белорусские организации к борьбе за самоопределение."
+        ],
+        terms: ["1914–1918 гг.", "Фронт 1915 г.", "Беженство", "Конфедерация ВКЛ", "Активизация движения"]
+      },
+      {
+        id: 22,
+        title: "Рэвалюцыі 1917 г. і беларускае пытанне.",
+        summary: [
+          "Февральская революция (1917 г.) свергла самодержавие. Белорусский национальный комитет (БНК) требовал автономии в составе Российской федеративной республики, но Временное правительство откладывало решение вопроса.",
+          "Октябрьская революция (25 окт. / 7 нояб. 1917 г.) передала власть Советам (большевикам). В Беларуси образован Облискомзап (Западная область и фронт), руководство которого (А. Мясников, В. Кнорин) не признавало право белорусов на отдельную государственность.",
+          "Декларация прав народов России (2 ноября 1917 г.) формально провозгласила право наций на самоопределение."
+        ],
+        terms: ["Февраль 1917", "Октябрь 1917", "БНК", "Облискомзап", "Декларация прав народов России"]
+      },
+      {
+        id: 23,
+        title: "Усебеларускі з'езд 1917 г. Абвяшчэнне БНР.",
+        summary: [
+          "I Всебелорусский съезд (5–18 декабря 1917 г., Минск, 1872 делегата) стал первым общенациональным представительным форумом. Выступил за республиканский строй и автономию Беларуси. Разогнан большевиками (Облискомзап).",
+          "В условиях немецкой оккупации Исполком Рады съезда принял три Уставные грамоты БНР: 1-я (21 февр. 1918 — власть в крае), 2-я (9 марта 1918 — провозглашение БНР в федерации с Россией), 3-я (25 марта 1918 — объявление полной независимости БНР).",
+          "БНР не получила реальной власти, армии и международного признания, но стала важным шагом на пути к созданию национальной государственности."
+        ],
+        terms: ["5–18 декабря 1917 г.", "I Всебелорусский съезд", "Уставные грамоты", "25 марта 1918 г. — БНР"]
+      },
+      {
+        id: 24,
+        title: "Дзейнасць Белнацкама. Стварэнне першай беларускай нацыянальнай дзяржавы - ССРБ (БССР). ЛітБелССР.",
+        summary: [
+          "Белнацком (Белорусский национальный комиссариат, создан 31 января 1918 г. во главе с А. Червяковым) при Наркомнаце РСФСР вёл просветительскую и политическую работу среди беженцев и выступал за советскую автономию Беларуси.",
+          "1 января 1919 г. в Смоленске обнародован Манифест Временного рабоче-крестьянского советского правительства (глава Д. Жилунович / Тишка Гартный) о создании ССРБ (БССР).",
+          "В феврале 1919 г. в условиях польской угрозы ССРБ объединена с Литвой в ЛитБелССР (буферное государство), просуществовавшее до июля 1919 г."
+        ],
+        terms: ["Белнацком (1918)", "1 января 1919 г.", "ССРБ (БССР)", "Д. Жилунович", "ЛитБелССР (1919)"]
+      },
+      {
+        id: 25,
+        title: "Польска-савецкая вайна і другое абвяшчэнне ССРБ. Рыжскі мірны дагавор у лёсе беларускага народа.",
+        summary: [
+          "В 1919–1920 гг. шла советско-польская война. После освобождения Минска от польских войск 31 июля 1920 г. принята Декларация о независимости ССРБ (второе провозглашение БССР) на территории 6 уездов Минской губернии.",
+          "18 марта 1921 г. в Риге подписан мирный договор между РСФСР, УССР и Польшей (без участия делегации БССР!).",
+          "Последствия: Беларусь оказалась разделённой на две части — Западная Беларусь (более 100 тыс. км², ок. 4 млн чел.) отошла к Польше на 18 лет."
+        ],
+        terms: ["31 июля 1920 г.", "Второе провозглашение ССРБ", "18 марта 1921 г.", "Рижский мир", "Раздел Беларуси"]
+      },
+      {
+        id: 26,
+        title: "Стварэнне Саюза Савецкіх Сацыялістычных Рэспублік (СССР).",
+        summary: [
+          "К 1922 г. сложился военно-политический и экономический союз советских республик. Обсуждались два плана объединения: план «автономизации» И. Сталина (вхождение в РСФСР) и план федерации В. Ленина (равенство республик).",
+          "30 декабря 1922 г. на I Всесоюзном съезде Советов в Москве делегации РСФСР, УССР, БССР и ЗСФСР подписали Декларацию и Договор об образовании СССР.",
+          "БССР стала одной из четырёх республик-основательниц Союза, получив гарантии безопасности и условия для экономического восстановления."
+        ],
+        terms: ["30 декабря 1922 г.", "4 республики-основательницы", "План федерации Ленина", "План автономизации Сталина"]
+      },
+      {
+        id: 27,
+        title: "Рэалізацыя нацыянальна-дзяржаўнай мадэлі развіцця. Беларусізацыя. Фарміраванне граніц БССР у 1921-1940 гг.",
+        summary: [
+          "В 1920-е гг. проводилась политика белорусизации (официально с 1924 г.): перевод школ, вузов, армии, судов и госаппарата на белорусский язык, развитие науки (Инбелкульт, БГУ — 1921 г., БелАН — 1929 г.).",
+          "В марте 1924 г. и декабре 1926 г. проведено два укрупнения территории БССР: РСФСР передала Витебскую, Могилёвскую, часть Смоленской, Гомельской и Речицкой территорий (площадь выросла с 52 до 126 тыс. км²).",
+          "В 1939 г. после воссоединения с Западной Беларусью границы расширились до 225 тыс. км² (в 1940 г. часть Виленщины передана Литве)."
+        ],
+        terms: ["Белорусизация (1924)", "БГУ (1921)", "Укрупнения 1924 и 1926 гг.", "Инбелкульт", "Границы 1939–1940"]
+      },
+      {
+        id: 28,
+        title: "Пабудова індустрыяльна-аграрнай рэспублікі. Супярэчнасці сацыяльна-палітычнага развіцця БССР у 1930-я гг.",
+        summary: [
+          "В 1929–1930-е гг. в БССР проведена индустриализация (построены БелГРЭС, Гомсельмаш, Могилёвский завод искусственного волокна, Кричевский цементный и др.) и сплошная коллективизация (создание колхозов, раскулачивание).",
+          "К концу 1930-х гг. республика превратилась из аграрной в индустриально-аграрную, ликвидирована безработица и неграмотность.",
+          "Противоречия: командно-административная система, сворачивание белорусизации, массовые политические репрессии 1930-х гг. против интеллигенции, учёных, партийных и военных кадров."
+        ],
+        terms: ["Индустриализация", "Коллективизация", "БелГРЭС, Гомсельмаш", "Пятилетки", "Репрессии 1930-х"]
+      },
+      {
+        id: 29,
+        title: "Беларускія землі ў складзе Польшчы (1921-1939 гг.) Нацыянальна-вызваленчы рух у Заходняй Беларусі.",
+        summary: [
+          "Западная Беларусь (Новогрудское, Полесское, Виленское и часть Белостокского воеводств) называлась «Крэсы ўсходнія». Польша проводила политику полонизации и «осадничества», край оставался аграрно-сырьевым придатком.",
+          "Закрывались белорусские школы, ограничивалось православие, действовал концлагерь Берёза-Картузская (1934).",
+          "Освободительное движение возглавляли легальная БСРГ (Белорусская крестьянско-рабочая громада, Б. Тарашкевич, до 1927 г.), ТБШ (Товарищество белорусской школы) и подпольная КПЗБ."
+        ],
+        terms: ["Крэсы ўсходнія", "Осадничество", "БСРГ (Б. Тарашкевич)", "КПЗБ", "Берёза-Картузская (1934)"]
+      },
+      {
+        id: 30,
+        title: "Уз'яднанне Заходняй Беларусі з БССР і яго гістарычнае значэнне.",
+        summary: [
+          "23 августа 1939 г. подписан советско-германский договор о ненападении (пакт Молотова–Риббентропа). 1 сентября 1939 г. Германия напала на Польшу — началась Вторая мировая война.",
+          "17 сентября 1939 г. Красная Армия начала освободительный поход в Западную Беларусь. Народное собрание в Белостоке (28–30 октября 1939 г.) приняло декларацию о воссоединении. 2 ноября 1939 г. Верховный Совет СССР (14 ноября — БССР) закрепил это законом.",
+          "Значение: восстановлено национальное и территориальное единство белорусского народа, ликвидирована полонизация, создана база для единого развития экономики и культуры. В Беларуси 17 сентября — День народного единства."
+        ],
+        terms: ["17 сентября 1939 г.", "День народного единства", "Белосток (окт. 1939)", "2 ноября 1939 г.", "Пакт Молотова–Риббентропа"]
+      },
+      {
+        id: 31,
+        title: "Прычыны Другой сусветнай вайны.",
+        summary: [
+          "Вторая мировая война (1 сентября 1939 — 2 сентября 1945) стала следствием кризиса Версальско-Вашингтонской системы, которая не решила противоречий между великими державами.",
+          "Основные причины: реваншизм и агрессивная идеология нацистской Германии, фашистской Италии и милитаристской Японии; экономический кризис 1929–1933 гг.; политика «умиротворения» агрессора западными державами (Мюнхенский сговор 1938 г.).",
+          "Неудача создания системы коллективной безопасности в Европе привела к расколу мира и развязыванию войны."
+        ],
+        terms: ["1 сентября 1939 г.", "Версальская система", "Мюнхенский сговор (1938)", "Политика умиротворения", "Антикоминтерновский пакт"]
+      },
+      {
+        id: 32,
+        title: "Напад нацысцкай Германіі на СССР.",
+        summary: [
+          "22 июня 1941 г. нацистская Германия по плану «Барбаросса» без объявления войны напала на СССР. Главный удар группы армий «Центр» пришёлся по территории Беларуси.",
+          "Героическая оборона: Брестская крепость (с 22 июня, майор П. Гаврилов, капитан И. Зубачёв, Е. Фомин), бои под Могилёвом (Буйничское поле, 23 дня), под Полоцком и Гомелем.",
+          "Несмотря на мужество защитников, к концу августа 1941 г. вся территория Беларуси была оккупирована врагом."
+        ],
+        terms: ["22 июня 1941 г.", "План «Барбаросса»", "Брестская крепость", "Буйничское поле (Могилёв)", "Группа армий «Центр»"]
+      },
+      {
+        id: 33,
+        title: "Акупацыйны рэжым і палітыка генацыду насельніцтва Беларусі падчас Вялікай Айчыннай вайны. Халакост.",
+        summary: [
+          "Оккупационный режим («новый порядок») базировался на плане «Ост» — превращение Беларуси в колонию, уничтожение и онемечивание населения. Действовали концлагеря (Тростенец — 4-й по величине в Европе, Озаричи, Колдычево).",
+          "Карательные операции (свыше 140) сопровождались массовым сожжением деревень (Хатынь — 22 марта 1943 г., всего более 9200 населённых пунктов, из них свыше 628 сожжены вместе с жителями).",
+          "Холокост — целенаправленное уничтожение еврейского населения в гетто (Минское, Брестское и др.). За годы войны Беларусь потеряла каждого третьего жителя (около 3 млн человек)."
+        ],
+        terms: ["План «Ост»", "Тростенец", "Хатынь (22.03.1943)", "Холокост", "Потерян каждый третий"]
+      },
+      {
+        id: 34,
+        title: "Маштабы і значэнне партызанскага і падпольнага руху ў Беларусі.",
+        summary: [
+          "Беларусь стала «республикой-партизанкой». В партизанских отрядах сражались свыше 374 тыс. человек, в подполье — более 70 тыс. К 1944 г. партизаны контролировали до 60% оккупированной территории.",
+          "Проводились операции «Рельсовая война» (с 1943 г.) и «Концерт», парализовавшие снабжение фронта. Минское подполье (уничтожение гауляйтера В. Кубе в сентябре 1943 г.).",
+          "Координацию вели ЦШПД (П.К. Пономаренко) и БШПД (П.З. Калинин). Сопротивление отвлекало крупные силы вермахта и ускоряло освобождение."
+        ],
+        terms: ["374 тыс. партизан", "«Рельсовая война»", "П.К. Пономаренко", "Ликвидация В. Кубе (1943)", "ЦШПД и БШПД"]
+      },
+      {
+        id: 35,
+        title: "Вызваленне Беларусі. Беларуская стратэгічная наступальная аперацыя \"Баграціён\".",
+        summary: [
+          "Освобождение началось осенью 1943 г. (23 сентября — Комарин, первый райцентр; 26 ноября — Гомель).",
+          "Решающий этап — операция «Багратион» (23 июня — 29 августа 1944 г.). Участвовали 4 фронта (1-й Прибалтийский, 1-й, 2-й и 3-й Белорусские) и партизаны. Разгромлена группа армий «Центр».",
+          "3 июля 1944 г. освобождён Минск (ныне — День Независимости РБ). 28 июля 1944 г. освобождён Брест — полное освобождение Беларуси от захватчиков."
+        ],
+        terms: ["23 июня – 29 августа 1944", "Операция «Багратион»", "3 июля 1944 г. — Минск", "28 июля 1944 г. — Брест", "Комарин (сент. 1943)"]
+      },
+      {
+        id: 36,
+        title: "Уклад беларускага народа ў Вялікую Перамогу. Вялікая Айчынная вайна ў гістарычнай памяці беларусаў.",
+        summary: [
+          "Свыше 1,3 млн белорусов и уроженцев Беларуси сражались на фронтах Красной Армии. Более 440 уроженцев республики стали Героями Советского Союза (4 — дважды), более 300 тыс. награждены орденами и медалями.",
+          "Минск носит звание Город-герой (1974), Брестская крепость — Крепость-герой (1965).",
+          "Историческая память закреплена в Конституции (2022) и законе о геноциде белорусского народа. Главные мемориалы: Хатынь, Курган Славы, Брестская крепость, музей ВОВ в Минске."
+        ],
+        terms: ["1,3 млн на фронтах", "Город-герой Минск (1974)", "Крепость-герой Брест (1965)", "Курган Славы", "Историческая память"]
+      },
+      {
+        id: 37,
+        title: "БССР - краіна-заснавальніца ААН.",
+        summary: [
+          "В феврале 1945 г. на Ялтинской конференции И. Сталин добился согласия союзников на включение БССР и УССР (как наиболее пострадавших от войны) в число государств-учредителей ООН.",
+          "26 июня 1945 г. в Сан-Франциско делегация БССР во главе с министром иностранных дел К.В. Киселёвым подписала Устав ООН (24 октября 1945 г. — День ООН).",
+          "Значение: международное признание колоссального вклада Беларуси в победу над фашизмом и важный шаг в расширении международной правосубъектности БССР."
+        ],
+        terms: ["Ялтинская конференция (1945)", "Сан-Франциско", "26 июня 1945 г.", "К.В. Киселёв", "Устав ООН"]
+      },
+      {
+        id: 38,
+        title: "Аднаўленне эканомікі і грамадска-палітычнае жыццё ў БССР у другой палове 1940-х - 1960-х гг.",
+        summary: [
+          "Война уничтожила свыше половины национального богатства БССР. К 1950 г. довоенный уровень промышленности был превзойдён, построены автозавод (МАЗ), тракторный (МТЗ), подшипниковый заводы.",
+          "В 1950–1960-е гг. БССР стала «сборочным цехом» СССР: освоены БелАЗ (Жодино), нефтепереработка (Новополоцк, Мозырь), калийные комбинаты (Солигорск), радиоэлектроника («Интеграл», «Горизонт»).",
+          "Общественная жизнь прошла от послевоенного восстановления к «оттепели» (ХХ съезд КПСС 1956 г.) и реабилитации жертв репрессий."
+        ],
+        terms: ["МАЗ, МТЗ, БелАЗ", "Солигорский калий", "«Сборочный цех» СССР", "ХХ съезд КПСС (1956)", "«Оттепель»"]
+      },
+      {
+        id: 39,
+        title: "Дасягненні і праблемы сацыялістычнага будаўніцтва ў БССР у 1970-я – першай палове 1980-х гг.",
+        summary: [
+          "Достижения: стабильный рост промышленного производства (до 2% ВВП при росте населения), развитие науки и образования, высокий уровень жизни по сравнению с ранними десятилетиями, период руководства П.М. Машерова (1965–1980 гг.).",
+          "Проблемы («застой»): экстенсивный характер экономики, дефицит товаров народного потребления, снижение темпов роста производительности труда, бюрократизация и монополия КПСС.",
+          "Усиливалась урбанизация и сокращалась сфера использования белорусского языка в городах."
+        ],
+        terms: ["П.М. Машеров", "Период «застоя»", "Экстенсивная экономика", "Дефицит товаров", "Урбанизация"]
+      },
+      {
+        id: 40,
+        title: "Палітыка перабудовы і грамадска-палітычныя працэсы ў БССР у другой палове 1980-х гг.",
+        summary: [
+          "С 1985 г. (М.С. Горбачёв) начата «перестройка»: ускорение социально-экономического развития, гласность, демократизация, альтернативные выборы.",
+          "Тяжёлым испытанием стала авария на Чернобыльской АЭС (26 апреля 1986 г.) — радиоактивному загрязнению подверглось около 23% территории Беларуси.",
+          "Гласность активизировала неформальные движения (историко-просветительские, экологические, национальные — БНФ, созданный в 1989 г.). Экономический кризис нарастал."
+        ],
+        terms: ["Перестройка (1985)", "М.С. Горбачёв", "ЧАЭС (26.04.1986)", "Гласность", "БНФ (1989)"]
+      },
+      {
+        id: 41,
+        title: "Дэкларацыя аб дзяржаўным суверэнітэце 27 ліпеня 1990 г. Распад СССР: прычыны, асноўныя падзеі і наступствы. Палітычны і эканамічны крызіс першых гадоў незалежнасці.",
+        summary: [
+          "27 июля 1990 г. Верховный Совет БССР принял Декларацию о государственном суверенитете (25 августа 1991 г. получила статус конституционного закона).",
+          "Причины распада СССР: экономический кризис, провал реформ перестройки, ослабление КПСС, «парад суверенитетов». 8 декабря 1991 г. в Вискулях (Беловежская пуща) подписаны Беловежские соглашения о прекращении СССР и создании СНГ.",
+          "1991–1994 гг.: разрыв хозяйственных связей, гиперинфляция, падение производства, рост безработицы и политическая нестабильность в стране."
+        ],
+        terms: ["27 июля 1990 г.", "25 августа 1991 г.", "Беловежские соглашения (8.12.1991)", "СНГ", "Гиперинфляция"]
+      },
+      {
+        id: 42,
+        title: "Прыняцце Канстытуцыі Рэспублікі Беларусь і першыя выбары Прэзідэнта Рэспублікі Беларусь.",
+        summary: [
+          "15 марта 1994 г. Верховный Совет принял Конституцию суверенной Республики Беларусь. Она провозгласила Беларусь унитарным демократическим социальным правовым государством, разделила власти и ввела пост Президента.",
+          "Первые выборы Президента прошли в два тура: 23 июня и 10 июля 1994 г. В них участвовали 6 кандидатов.",
+          "Убедительную победу во втором туре одержал Александр Григорьевич Лукашенко (свыше 80% голосов). 20 июля 1994 г. он вступил в должность."
+        ],
+        terms: ["15 марта 1994 г. — Конституция", "День Конституции", "10 июля 1994 г. — выборы", "А.Г. Лукашенко", "20 июля 1994 г. — инаугурация"]
+      },
+      {
+        id: 43,
+        title: "Значэнне рэспубліканскіх рэферэндумаў 1995, 1996, 2004, 2022 гг. для беларускай дзяржавы і грамадства. Змяненні і дапаўненні ў Канстытуцыю па іх выніках.",
+        summary: [
+          "14 мая 1995 г.: равный статус русского и белорусского языков, новые Государственные флаг и герб, курс на интеграцию с Россией.",
+          "24 ноября 1996 г.: перенос Дня Независимости на 3 июля, создание двухпалатного парламента (Национальное собрание), усиление президентской власти.",
+          "17 октября 2004 г.: снято ограничение на количество президентских сроков. 27 февраля 2022 г.: придание конституционного статуса ВНС, защита исторической памяти и традиционной семьи, ограничение сроков Президента до двух."
+        ],
+        terms: ["1995: языки и символы", "1996: 3 июля и парламент", "2004: сроки Президента", "2022: статус ВНС и память"]
+      },
+      {
+        id: 44,
+        title: "Грамадска-палітычнае развіццё Беларусі ў пачатку ХХІ ст. Дасягненні беларускай дзяржавы.",
+        summary: [
+          "В XXI в. Беларусь сохранила политическую стабильность, суверенитет, социальную направленность экономики и низкий уровень безработицы.",
+          "Знаковые достижения: строительство Белорусской АЭС (Островец), развитие ПВТ (IT-сектор), космическая программа (запуск спутника БКА, полёт первой белоруски-космонавта М. Василевской в 2024 г.), модернизация сельского хозяйства и машиностроения.",
+          "Успешно проведены международные форумы и спортивные события (ЧМ по хоккею 2014 г., II Европейские игры 2019 г.)."
+        ],
+        terms: ["БелАЭС (Островец)", "ПВТ", "Космическая держава", "Социальная стабильность", "М. Василевская (2024)"]
+      },
+      {
+        id: 45,
+        title: "Фарміраванне прававых традыцый у Беларусі. Канстытуцыі БССР 1919, 1927, 1937, 1978 гадоў.",
+        summary: [
+          "Правовые традиции Беларуси опираются на обычное право, «Русскую Правду», Судебник 1468 г., три Статута ВКЛ (1529, 1566, 1588 гг.).",
+          "Конституция 1919 г. закрепила диктатуру пролетариата и первые органы власти ССРБ; 1927 г. — статус БССР в составе СССР; 1937 г. — победу социализма и всеобщее избирательное право (Верховный Совет).",
+          "Конституция 1978 г. — концепцию «развитого социализма» и руководящую роль КПСС (ст. 6). Современная Конституция принята в 1994 г. (с изм. 1996, 2004, 2022 гг.)."
+        ],
+        terms: ["Статуты ВКЛ", "1919 г.", "1927 г.", "1937 г.", "1978 г.", "1994 г."]
+      },
+      {
+        id: 46,
+        title: "Усебеларускі народны сход як вышэйшы прадстаўнічы орган народаўладдзя Рэспублікі Беларусь.",
+        summary: [
+          "ВНС впервые собралось в октябре 1996 г. как общенародный форум. После референдума 2022 г. получило статус высшего представительного органа народовластия в Конституции.",
+          "Полномочия: утверждение основных направлений внутренней и внешней политики, программ социально-экономического развития, военной доктрины, право вводить чрезвычайное/военное положение, инициировать изменения в Конституцию.",
+          "Срок полномочий — 5 лет, собирается не реже одного раза в год. Делегаты — представители всех ветвей власти, местных советов и гражданского общества (макс. 1200 чел.)."
+        ],
+        terms: ["Конституционный статус (2022)", "Высший орган народовластия", "Срок 5 лет", "До 1200 делегатов", "Стратегия развития"]
+      },
+      {
+        id: 47,
+        title: "Развіццё інстытута Кіраўніка дзяржавы ў айчыннай гісторыі. Прэзідэнцкая рэспубліка выбар беларускага народа.",
+        summary: [
+          "Исторически главами государства на белорусских землях выступали князья (Полоцк, Туров), великие князья ВКЛ, короли Речи Посполитой, российские императоры.",
+          "В советское время функции коллегиального главы государства выполняли ЦИК, затем Президиум Верховного Совета БССР.",
+          "В 1994 г. в условиях глубокого кризиса Беларусь сделала выбор в пользу сильной президентской республики, которая обеспечила консолидацию общества, управляемость и суверенитет."
+        ],
+        terms: ["Князь / Великий князь", "Президиум ВС БССР", "Президентская республика (1994)", "Сильная вертикаль власти"]
+      },
+      {
+        id: 48,
+        title: "Парадак абрання і прававы статус Прэзідэнта Рэспублікі Беларусь як Кіраўніка дзяржавы, гаранта Канстытуцыі, правоў і свабод чалавека і грамадзяніна.",
+        summary: [
+          "Президент является Главой государства, гарантом Конституции, прав и свобод человека и гражданина. Представляет Беларусь внутри страны и за рубежом, является Главнокомандующим Вооружёнными Силами.",
+          "Требования к кандидату (после 2022 г.): гражданин РБ по рождению, не моложе 40 лет, постоянно проживающий в Беларуси не менее 20 лет, не имевший иностранного гражданства или вида на жительство.",
+          "Избирается на 5 лет непосредственно народом. Издаёт указы и распоряжения, назначает Премьер-министра (с согласия Палаты представителей) и судей."
+        ],
+        terms: ["Гарант Конституции", "От 40 лет", "Проживание 20 лет", "Срок 5 лет", "Главнокомандующий"]
+      },
+      {
+        id: 49,
+        title: "Вытокі беларускага парламентарызму: Гістарычныя формы народных сходаў і прадстаўнічых органаў веча і сеймы. Беларускія дэпутаты ў Дзяржаўных Думах Расійскай імперыі.",
+        summary: [
+          "Вече (IX–XIII вв.) — народное собрание свободных горожан в Полоцке и Турове, решавшее вопросы войны, мира и приглашения князя.",
+          "В ВКЛ сословно-представительным органом стал Вальный сейм (конец XV в.) и местные поветовые сеймики. После Люблинской унии 1569 г. — общий сейм Речи Посполитой.",
+          "В начале XX в. (1906–1917 гг.) представители 5 белорусских губерний участвовали в работе I–IV Государственных Дум Российской империи (например, Р. Скирмунт, И. Крептюк)."
+        ],
+        terms: ["Вече", "Вальный сейм", "Сеймики", "I–IV Госдумы (1906–1917)", "Р. Скирмунт"]
+      },
+      {
+        id: 50,
+        title: "Савецкая форма народнага прадстаўніцтва: З'езды Саветаў, ЦВК і Вярхоўны Савет.",
+        summary: [
+          "С 1919 по 1937 гг. высшим органом власти был Всебелорусский съезд Советов, а между съездами — Центральный Исполнительный Комитет (ЦИК БССР, председатель А. Червяков).",
+          "По Конституции 1937 г. введена система Советов депутатов трудящихся во главе с однопалатным Верховным Советом БССР (избирался на 4, затем на 5 лет).",
+          "После 1990 г. Верховный Совет XII созыва принял Декларацию о суверенитете и Конституцию 1994 г., проработав до 1996 г."
+        ],
+        terms: ["Съезды Советов", "ЦИК БССР", "А. Червяков", "Верховный Совет (1937)", "ВС XII созыва"]
+      },
+      {
+        id: 51,
+        title: "Нацыянальны сход Рэспублікі Беларусь як прадстаўнічы і заканадаўчы орган суверэннай Беларусі. Парадак фармавання і арганізацыя дзейнасці Палаты прадстаўнікоў і Савета Рэспублікі.",
+        summary: [
+          "Национальное собрание (парламент) создано в 1996 г. и состоит из двух палат. Срок полномочий после 2022 г. — 5 лет (единый день голосования).",
+          "Палата представителей (нижняя, 110 депутатов): избирается непосредственно народом (граждане от 21 года). Рассматривает и принимает законопроекты, утверждает бюджет и кандидатуру Премьер-министра.",
+          "Совет Республики (верхняя, палата территориального представительства, макс. 64 члена): по 8 от каждой области и Минска + до 8 назначает Президент (граждане от 30 лет). Одобряет или отклоняет законы."
+        ],
+        terms: ["110 депутатов (от 21 года)", "Совет Республики (до 64, от 30 лет)", "Двухпалатный парламент", "Срок 5 лет"]
+      },
+      {
+        id: 52,
+        title: "Гістарычныя формы судовых органаў на тэрыторыі Беларусі (Старажытная Русь і Вялікае Княства Літоўскае, Расійская імперыя).",
+        summary: [
+          "В Древней Руси суд осуществляли князья, их тиуны, а также церковь. В ВКЛ с XVI в. сложилась сословная система: земский, гродский (криминальный) и подкоморский (земельные споры) суды.",
+          "В 1581 г. создан Главный Трибунал ВКЛ — высший апелляционный суд для шляхты. В городах действовал магистратский суд.",
+          "В Российской империи после судебной реформы 1864 г. введены окружные суды, судебные палаты и Сенат как высшая инстанция."
+        ],
+        terms: ["Земский суд", "Гродский суд", "Подкоморский суд", "Трибунал ВКЛ (1581)", "Реформа 1864 г."]
+      },
+      {
+        id: 53,
+        title: "Судаўладкаванне ў Рэспубліцы Беларусь. Кампетэнцыя, парадак фармавання і дзейнасці Вярхоўнага і Канстытуцыйнага судоў.",
+        summary: [
+          "Судебная власть принадлежит только судам и строится на принципах независимости судей, гласности и состязательности.",
+          "Верховный Суд РБ возглавляет систему судов общей юрисдикции (гражданские, уголовные, административные и экономические дела). После 2022 г. судьи избираются ВНС.",
+          "Конституционный Суд РБ (12 судей) проверяет соответствие законов, указов и договоров Конституции, рассматривает конституционные жалобы граждан."
+        ],
+        terms: ["Независимость судей", "Верховный Суд", "Конституционный Суд", "Избрание ВНС", "Общая юрисдикция"]
+      },
+      {
+        id: 54,
+        title: "Гістарычныя формы арганізацыі дзяржаўнага кіравання на тэрыторыі Беларусі (у Старажытнай Русі, ВКЛ, Расійскай імперыі).",
+        summary: [
+          "В Древней Руси — дворцово-вотчинная система (князь, дружина, бояре, посадники и тысяцкие в городах).",
+          "В ВКЛ с XV в. сформировались органы центрального управления: Паны-Рада (высший совещательный орган при великом князе) и высшие должностные лица (канцлер, гетман, подскарбий, маршалок).",
+          "В Российской империи действовала бюрократическая система: генерал-губернаторы, губернские правления, министерства и департаменты."
+        ],
+        terms: ["Посадник и тысяцкий", "Паны-Рада", "Канцлер, гетман, подскарбий", "Генерал-губернатор"]
+      },
+      {
+        id: 55,
+        title: "Савет Народных Камісараў і асаблівасці функцыянавання выканаўчай улады ў савецкі час.",
+        summary: [
+          "СНК БССР создан в 1920 г. (председатель А. Червяков) как высший исполнительный и распорядительный орган. Управлял отраслями через наркоматы (народные комиссариаты).",
+          "Особенностью советского времени было жёсткое подчинение исполнительной власти партийному аппарату (ЦК КП(б)Б / КПБ).",
+          "В 1946 г. СНК переименован в Совет Министров БССР, а наркоматы — в министерства."
+        ],
+        terms: ["СНК БССР (1920)", "Наркоматы", "Подчинение КПБ", "1946 г. — Совет Министров БССР"]
+      },
+      {
+        id: 56,
+        title: "Урад як вышэйшы орган выканаўчай улады, яго функцыі і задачы. Структура Урада Рэспублікі Беларусь. Прэм'ер-міністр.",
+        summary: [
+          "Правительство (Совет Министров) — центральный орган государственного управления, осуществляющий исполнительную власть в РБ.",
+          "В структуру входят Премьер-министр, его заместители, министры, председатели государственных комитетов и руководители других ведомств.",
+          "Премьер-министр назначается Президентом с согласия Палаты представителей, руководит работой Правительства, подписывает постановления и представляет Беларусь в межправительственных отношениях."
+        ],
+        terms: ["Исполнительная власть", "Премьер-министр", "Министерства", "Государственные комитеты"]
+      },
+      {
+        id: 57,
+        title: "Савет Міністраў Рэспублікі Беларусь: кампетэнцыя, парадак арганізацыі і дзейнасці Урада.",
+        summary: [
+          "Совет Министров подотчётен Президенту и ответствен перед Парламентом. Издаёт постановления, обязательные для исполнения на всей территории страны.",
+          "Основные полномочия: разработка и исполнение республиканского бюджета, проведение единой экономической, финансовой, налоговой и социальной политики, управление госимуществом, обеспечение безопасности и правопорядка.",
+          "Оперативные вопросы решает Президиум Совета Министров."
+        ],
+        terms: ["Постановления", "Республиканский бюджет", "Подотчётен Президенту", "Президиум Совмина"]
+      },
+      {
+        id: 58,
+        title: "Гістарычныя формы тэрытарыяльнага дзялення Беларусі ў ІХ ст. - пачатку ХХ ст. Развіццё адміністрацыйна-тэрытарыяльнага дзялення БССР.",
+        summary: [
+          "IX–XIII вв. — земли и удельные княжества (волости). В ВКЛ с 1565–1566 гг. — деление на воеводства и поветы. В Российской империи — на губернии (5 белорусских: Минская, Витебская, Могилёвская, Гродненская, Виленская) и уезды.",
+          "В БССР в 1924 г. введена система: округ — район — сельсовет. В 1938 г. созданы первые 5 областей (Минская, Витебская, Могилёвская, Гомельская, Полесская).",
+          "После 1939 г. добавлены западные области; современное деление на 6 областей сложилось в 1954 г. (упразднена Полесская, Бобруйская, Барановичская и др.)."
+        ],
+        terms: ["Воеводства и поветы", "5 губерний", "1924: районы", "1938: области", "1954: 6 областей"]
+      },
+      {
+        id: 59,
+        title: "Сучасны адміністрацыйна-тэрытарыяльны падзел Рэспублікі Беларусь. Функцыі і паўнамоцтвы мясцовага кіравання і самакіравання.",
+        summary: [
+          "Республика Беларусь делится на 6 областей (Брестская, Витебская, Гомельская, Гродненская, Минская, Могилёвская), город Минск (приравнен к области), 118 районов и сельсоветы.",
+          "Местное управление — исполнительные и распорядительные органы (обл-, рай-, горисполкомы), реализующие государственную политику на местах.",
+          "Местное самоуправление — Советы депутатов (избираются народом на 5 лет), утверждают местные бюджеты, программы развития, налоги и сборы."
+        ],
+        terms: ["6 областей + Минск", "118 районов", "Исполкомы (управление)", "Советы депутатов (самоуправление)"]
+      },
+      {
+        id: 60,
+        title: "Гістарычная рэтраспектыва развіцця палітычных партый і грамадскіх аб'яднанняў у Беларусі. Аднапартыйная сістэма ў БССР.",
+        summary: [
+          "Первые партии появились на рубеже XIX–XX вв. (РСДРП — I съезд в Минске 1898 г., Бунд, БСГ 1902 г., эсеры). В период революций действовала многопартийность.",
+          "К середине 1920-х гг. в БССР установилась однопартийная система во главе с Коммунистической партией (большевиков) Беларуси — КП(б)Б (позже КПБ).",
+          "Статья 6 Конституции БССР 1978 г. официально закрепила КПСС как руководящую и направляющую силу общества (отменена в 1990 г.)."
+        ],
+        terms: ["I съезд РСДРП (1898)", "БСГ (1902)", "КПБ", "Статья 6 (1978)", "Однопартийная система"]
+      },
+      {
+        id: 61,
+        title: "Пераход ад аднапартыйнай сістэмы да шматпартыйнасці. Тыпалагізацыя палітычных партый і грамадскіх аб'яднанняў у Рэспубліцы Беларусь. Іх роля ў развіцці грамадства і дзяржавы.",
+        summary: [
+          "В 1990-е гг. произошёл переход к многопартийности, принят закон «О политических партиях» (1994 г., перерегистрация 2023 г.).",
+          "Типология: по отношению к власти (конструктивные/провластные и оппозиционные), по идеологии (консервативные, либеральные, социалистические, коммунистические).",
+          "В РБ ведущую роль играют общественные объединения: «Белая Русь» (также одноимённая партия с 2023 г.), БРСМ, Федерация профсоюзов Беларуси (ФПБ), Белорусский союз женщин, ветеранские организации."
+        ],
+        terms: ["Многопартийность", "Перерегистрация (2023)", "Партия «Белая Русь»", "БРСМ, ФПБ, БСЖ"]
+      },
+      {
+        id: 62,
+        title: "Асноўныя гіпотэзы паходжання беларусаў. Этапы фармавання беларускай нацыі.",
+        summary: [
+          "Основные гипотезы происхождения: 1) Древнерусская (из единой древнерусской народности); 2) Кривичско-дреговичско-радимичская (прямой синтез восточнославянских племён); 3) Балтская / славяно-балтская (славянская ассимиляция местного балтского субстрата — В. Седов).",
+          "Этапы формирования: 1) Белорусская народность (XIV–XVI вв., ВКЛ — общий язык, территория, культура); 2) Буржуазная нация (вторая пол. XIX – нач. XX в., рост самосознания); 3) Современная нация (с 1919 г. и особенно в суверенной РБ)."
+        ],
+        terms: ["Балтский субстрат", "Белорусская народность (XIV–XVI)", "Этапы этногенеза", "В. Седов"]
+      },
+      {
+        id: 63,
+        title: "Беларусы ў свеце. Паняцце «дыяспара».",
+        summary: [
+          "Диаспора — часть народа (этноса), проживающая вне страны своего исторического происхождения, но сохраняющая язык, культуру и духовную связь с родиной.",
+          "За пределами Беларуси проживает от 2,5 до 3,5 млн этнических белорусов и выходцев из страны. Крупнейшие диаспоры находятся в России, Украине, Казахстане, Польше, Латвии, Литве, США и Канаде.",
+          "Причины миграций: экономические (конец XIX – нач. XX в.), войны и политические изменения, распределение специалистов в советский период."
+        ],
+        terms: ["Диаспора", "2,5–3,5 млн чел.", "Крупнейшая в России", "Связь с родиной"]
+      },
+      {
+        id: 64,
+        title: "Белая Русь Беларусь: версіі паходжання назвы.",
+        summary: [
+          "Название «Белая Русь» впервые появляется в западноевропейских источниках в XIV в. Окончательно закрепилось за современными белорусскими землями в XVI–XVII вв.",
+          "Основные версии происхождения: 1) «Свободная» (независимая от татарского ига); 2) «Христианская» (светлая, крещёная, в отличие от языческой «Чёрной Руси»); 3) Этнографическая (белые льняные одежды, светлые волосы и глаза жителей); 4) Цветовая география (обозначение сторон света).",
+          "С конца XIX в. утвердилась современная форма названия «Беларусь»."
+        ],
+        terms: ["XIV век", "Свободная / Независимая", "Христианская (светлая)", "Белые одежды", "Цветовая география"]
+      },
+      {
+        id: 65,
+        title: "Моўная палітыка ў Рэспубліцы Беларусь. Білінгвізм характэрная рыса сучаснай беларускай нацыі.",
+        summary: [
+          "По результатам референдума 1995 г. и статье 17 Конституции в Республике Беларусь два государственных языка — белорусский и русский. Они имеют равный правовой статус.",
+          "Билингвизм (двуязычие) — исторически сложившаяся черта белорусской нации, способствующая межкультурному диалогу, единству общества и доступу к мировой науке.",
+          "Государство гарантирует свободный выбор языка воспитания и обучения, а также поддерживает развитие и популяризацию родного белорусского языка и литературы."
+        ],
+        terms: ["Статья 17 Конституции", "Референдум 1995 г.", "Государственное двуязычие", "Билингвизм"]
+      },
+      {
+        id: 66,
+        title: "Гісторыя фарміравання асноўных этнічных і канфесійных груп насельніцтва ў Беларусі.",
+        summary: [
+          "Благодаря политике толерантности великих князей ВКЛ Беларусь исторически формировалась как полиэтничный и поликонфессиональный край.",
+          "Помимо белорусов, с XIV–XVI вв. здесь селились литовцы, поляки, евреи (поселились при Витовте в 1388 г.), татары (с конца XIV в., поселились в Ивье, Новогрудке), русские (в т.ч. старообрядцы XVII–XVIII вв.).",
+          "Мирное соседство православных, католиков, иудеев и мусульман сформировало культуру веротерпимости."
+        ],
+        terms: ["Полиэтничность", "Евреи (с 1388 г.)", "Татары (Ивье)", "Старообрядцы", "Веротерпимость"]
+      },
+      {
+        id: 67,
+        title: "Этнічны склад насельніцтва Рэспублікі Беларусь.",
+        summary: [
+          "Беларусь является страной с преобладанием титульной нации, но при этом многонациональной (проживают представители более 140 национальностей).",
+          "По данным переписи населения 2019 г.: белорусы — около 84,9%, русские — 7,5%, поляки — 3,1%, украинцы — 1,7%, также проживают евреи, армяне, татары, цыгане и др.",
+          "Конституция гарантирует равенство всех граждан независимо от национальности и отсутствие межнациональных конфликтов."
+        ],
+        terms: ["Перепись 2019 г.", "Белорусы ~84,9%", "Русские ~7,5%", "Поляки ~3,1%", "Свыше 140 наций"]
+      },
+      {
+        id: 68,
+        title: "Канфесійны склад насельніцтва і прынцыпы канфесійнай палітыкі Рэспублікі Беларусь.",
+        summary: [
+          "Ведущей конфессией является православие (Белорусская Православная Церковь, свыше 80% верующих), вторая по численности — Римско-католическая церковь (около 12–15%), также представлены протестанты, иудеи, мусульмане и униаты.",
+          "Принципы конфессиональной политики (Конституция): светский характер государства, свобода совести и вероисповедания, равенство всех религий перед законом, недопущение религиозной вражды.",
+          "Признаётся особая историческая роль Православной церкви в становлении белорусской государственности."
+        ],
+        terms: ["Светское государство", "БПЦ (~80%)", "Католики (~12–15%)", "Свобода совести", "Равенство религий"]
+      },
+      {
+        id: 69,
+        title: "Значэнне Дзяржаўнага Сцяга, Дзяржаўнага Герба і Дзяржаўнага Гімна для дзяржаўнасці. Гістарычная сімволіка на беларускіх землях.",
+        summary: [
+          "Государственные символы — официальные знаки суверенитета, отражающие историю, духовные ценности, единство и традиции народа.",
+          "Историческая символика: печати полоцких князей (XII в.), герб «Погоня» (всадник на белом коне — с XIII–XIV вв. символ ВКЛ), бело-красно-белый флаг (разработан в начале XX в. К. Дуж-Душевским, 1918 и 1991–1995 гг.), символы БССР.",
+          "Современные Государственные флаг и герб утверждены на референдуме 14 мая 1995 г. (уточнения в 2020–2021 гг.)."
+        ],
+        terms: ["Символы суверенитета", "Герб «Погоня»", "Символы БССР", "Референдум 1995 г."]
+      },
+      {
+        id: 70,
+        title: "Гісторыя і сімвалічнае значэнне Дзяржаўнага Сцяга.",
+        summary: [
+          "Прототипом современного флага стал Государственный флаг БССР 1951 года. Утверждён на референдуме 14 мая 1995 г. (соотношение сторон 1:2).",
+          "Красный цвет символизирует мужество, борьбу за свободу, солнце и жизнь. Зелёный цвет — леса, поля, природу, надежду и возрождение.",
+          "Белорусский орнамент («Узыходзячае сонца», автор узора — Матрёна Маркевич из Сенненского района) на белом фоне символизирует чистоту, духовное богатство, трудолюбие и древнюю культуру."
+        ],
+        terms: ["Флаг БССР (1951)", "Красный и зелёный", "Орнамент М. Маркевич", "Пропорция 1:2"]
+      },
+      {
+        id: 71,
+        title: "Дзяржаўны Герб і яго сэнсавая трактоўка.",
+        summary: [
+          "Государственный герб утверждён в 1995 г. (обновлён в 2021 г. — уточнён контур страны и глобус). В центре — зелёный контур Беларуси в золотых лучах восходящего солнца.",
+          "Символизм: венок из золотых колосьев, переплетённых клевером (связь с животноводством) и льном (богатство и мир), — символ труда и достатка. Лента цветов флага с надписью «Рэспубліка Беларусь».",
+          "Пятиконечная красная звезда вверху — символ человека, мужества и высоких помыслов."
+        ],
+        terms: ["Контур Беларуси", "Колосья, клевер, лён", "Красная звезда", "Обновление 2021 г."]
+      },
+      {
+        id: 72,
+        title: "Дзяржаўны Гімн музычнае адлюстраванне дзяржаўнай традыцыі.",
+        summary: [
+          "Государственный гимн «Мы, беларусы» утверждён Указом Президента 2 июля 2002 г. В основе — музыка Нестора Соколовского (1944 г., гимн БССР с 1955 г.).",
+          "Авторы текста: Михась Климкович (оригинальный текст) и Владимир Каризна (переработал текст для суверенной Беларуси).",
+          "Смысл текста: миролюбие, единство народа, гордость за свою историю, трудолюбие и стремление к процветанию Родины."
+        ],
+        terms: ["«Мы, беларусы»", "Музыка Н. Соколовского", "Слова М. Климковича и В. Каризны", "2 июля 2002 г."]
+      },
+      {
+        id: 73,
+        title: "Дзяржаўныя святы Рэспублікі Беларусь і іх значэнне.",
+        summary: [
+          "Главный государственный праздник — День Независимости Республики Беларусь (День Республики) — 3 июля (освобождение Минска от фашистов в 1944 г.).",
+          "Другие государственные праздники: День Конституции (15 марта), День единения народов Беларуси и России (2 апреля), День Государственного флага, герба и гимна (второе воскресенье мая), День народного единства (17 сентября — воссоединение 1939 г.).",
+          "Также важную роль играют общереспубликанские праздники: День Победы (9 мая), День Октябрьской революции (7 ноября), День защитников Отечества (23 февраля)."
+        ],
+        terms: ["3 июля — День Независимости", "15 марта — Конституция", "17 сентября — Единство", "9 мая — Победа"]
+      },
+      {
+        id: 74,
+        title: "Перадумовы фармавання беларускай мадэлі развіцця.",
+        summary: [
+          "Белорусская социально-экономическая модель сформировалась в середине 1990-х гг. как альтернатива «шоковой терапии».",
+          "Предпосылки: геополитическое положение (транзитный мост), отсутствие больших запасов нефти и газа, высокоразвитый промышленный и научный потенциал (наследие БССР), менталитет народа (трудолюбие, коллективизм, стремление к справедливости).",
+          "Модель сочетает преимущества рыночной экономики с активным государственным регулированием."
+        ],
+        terms: ["Альтернатива «шоковой терапии»", "Регулируемый рынок", "Отсутствие углеводородов", "Менталитет"]
+      },
+      {
+        id: 75,
+        title: "Асноўныя фактары сучаснага эканамічнага развіцця Беларусі. Дзяржава для народа - галоўны прынцып айчыннай сацыяльна-эканамічнай мадэлі.",
+        summary: [
+          "Ключевые факторы развития: высококвалифицированный человеческий капитал, сохранение крупных промышленных предприятий (МАЗ, БелАЗ, МТЗ, «Беларуськалий»), мощный АПК и IT-сектор.",
+          "Главный принцип — «Государство для народа»: приоритет социальной защиты (бесплатная медицина и образование, пенсии, поддержка семей), недопущение резкого имущественного расслоения и массовой безработицы.",
+          "Сочетание частного и государственного секторов экономики при контроле государства над стратегическими отраслями."
+        ],
+        terms: ["«Государство для народа»", "Человеческий капитал", "Социальная защита", "Поддержка промышленности"]
+      },
+      {
+        id: 76,
+        title: "Асноўныя паказчыкі і прыярытэты развіцця эканомікі Рэспублікі Беларусь.",
+        summary: [
+          "Экономика Беларуси является экспортно ориентированной и открытой (более 60% продукции идёт на экспорт: удобрения, техника, продукты питания, нефтепродукты, IT-услуги).",
+          "Обеспечена полная продовольственная безопасность (Беларусь входит в число мировых лидеров по экспорту молочной и мясной продукции) и энергетическая диверсификация (БелАЭС).",
+          "Приоритеты пятилетки: импортозамещение, технологический суверенитет, цифровизация, развитие регионов и повышение качества жизни."
+        ],
+        terms: ["Экспортная ориентация", "Продовольственная безопасность", "Импортозамещение", "Технологический суверенитет"]
+      },
+      {
+        id: 77,
+        title: "Геапалітычныя фактары фарміравання беларускай дзяржаўнасці. Міжнароднае палажэнне Рэспублікі Беларусь.",
+        summary: [
+          "Беларусь находится в географическом центре Европы, на пересечении основных транспортных коридоров «Восток–Запад» и «Север–Юг» (не имеет выхода к морю).",
+          "Исторически такое положение делало страну либо мостом для торговли и диалога, либо ареной войн. В XXI в. Беларусь выступает «донором безопасности» и площадкой для переговоров (Минские соглашения).",
+          "В современных условиях страна противостоит санкционному давлению и отстаивает право на независимый политический курс."
+        ],
+        terms: ["Центр Европы", "Транзитный коридор", "Отсутствие выхода к морю", "Донор безопасности"]
+      },
+      {
+        id: 78,
+        title: "Шматвектарнасць знешняй палітыкі. Расія і Кітай стратэгічныя партнёры Беларусі. Саюзная дзяржава Расіі і Беларусі. Беларусь у інтэграцыйных працэсах.",
+        summary: [
+          "Внешняя политика Беларуси строится на принципе многовекторности — развитии равноправных и взаимовыгодных отношений со странами всех континентов (приоритет «дальней дуги»: Азия, Африка, Латинская Америка).",
+          "Стратегические союзники: Российская Федерация (Договор о создании Союзного государства подписан 8 декабря 1999 г., тесная экономическая и оборонная интеграция) и Китайская Народная Республика (всепогодное и всестороннее стратегическое партнёрство, парк «Великий камень»).",
+          "Интеграционные объединения с участием РБ: СНГ, ОДКБ, ЕАЭС, ШОС (полноправный член с июля 2024 г.)."
+        ],
+        terms: ["Многовекторность", "Союзное государство (8.12.1999)", "Партнёрство с Китаем", "ЕАЭС, ОДКБ, СНГ", "ШОС (2024)"]
+      }
+    ];
+
+    // Полная база из 24 вопросов к зачету по ФИЗИКЕ (с точными формулами и индексами)
+    const PHYSICS_TICKETS = [
+      {
+        id: 1,
+        title: "Механическая система. Материальная точка. Твердое тело. Система отсчета. Положение материальной точки в пространстве (координатный и векторный методы определения положения тела)",
+        summary: [
+          "Механическая система — совокупность тел, рассматриваемых как единое целое. Материальная точка — тело, размерами и формой которого можно пренебречь в условиях данной задачи. Абсолютно твёрдое тело — тело, расстояние между любыми двумя точками которого остаётся неизменным при движении.",
+          "Система отсчёта (СО) включает: тело отсчёта, систему координат (связанную с телом отсчёта) и прибор для измерения времени (часы).",
+          "Положение материальной точки задаётся: 1) Координатным методом — тремя координатами x(t), y(t), z(t) в декартовой СО; 2) Векторным методом — радиус-вектором r(t), проведённым из начала координат в данную точку."
+        ],
+        formulas: [
+          "<b>r</b>(t) = x(t)<b>i</b> + y(t)<b>j</b> + z(t)<b>k</b>",
+          "Модуль: r = √(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>)"
+        ],
+        terms: ["Материальная точка", "Твёрдое тело", "Система отсчёта", "Радиус-вектор r(t)", "Координатный метод"]
+      },
+      {
+        id: 2,
+        title: "Кинематика материальной точки. Перемещение и путь. Скорость и ускорение. Вычисление пройденного пути. Криволинейное движение. Нормальное и тангенциальное ускорение",
+        summary: [
+          "Перемещение Δr — вектор, соединяющий начальное и конечное положения точки. Путь s — длина траектории, пройденной точкой за время t (всегда s ≥ |Δr|).",
+          "Скорость — первая производная радиус-вектора по времени. Ускорение — первая производная скорости (вторая производная r) по времени.",
+          "При криволинейном движении полное ускорение раскладывается на тангенциальное a<sub>τ</sub> (направлено по касательной, меняет модуль скорости) и нормальное a<sub>n</sub> (направлено к центру кривизны, меняет направление скорости)."
+        ],
+        formulas: [
+          "<b>v</b> = d<b>r</b>/dt; &nbsp; <b>a</b> = d<b>v</b>/dt = d<sup>2</sup><b>r</b>/dt<sup>2</sup>",
+          "Путь: s = ∫<sub>t<sub>1</sub></sub><sup>t<sub>2</sub></sup> v(t) dt",
+          "a<sub>τ</sub> = dv/dt; &nbsp; a<sub>n</sub> = v<sup>2</sup>/R; &nbsp; a = √(a<sub>τ</sub><sup>2</sup> + a<sub>n</sub><sup>2</sup>)"
+        ],
+        terms: ["Перемещение и путь", "Скорость v = dr/dt", "a<sub>τ</sub> = dv/dt", "a<sub>n</sub> = v²/R", "Радиус кривизны R"]
+      },
+      {
+        id: 3,
+        title: "Вращение твердого тела вокруг неподвижной оси. Угловая скорость, угловое ускорение. Связь между линейными и угловыми характеристиками",
+        summary: [
+          "При вращении твёрдого тела вокруг неподвижной оси все его точки описывают окружности с центрами на этой оси. Положение задаётся углом поворота φ(t).",
+          "Угловая скорость ω — вектор, направленный по оси вращения (правило правого винта), равный производной угла по времени. Угловое ускорение ε — производная угловой скорости по времени.",
+          "Для точки на расстоянии R от оси вращения линейные и угловые величины связаны через радиус R."
+        ],
+        formulas: [
+          "ω = dφ/dt; &nbsp; ε = dω/dt = d<sup>2</sup>φ/dt<sup>2</sup>",
+          "s = R·φ; &nbsp; v = ω·R; &nbsp; <b>v</b> = [<b>ω</b>, <b>R</b>]",
+          "a<sub>τ</sub> = ε·R; &nbsp; a<sub>n</sub> = ω<sup>2</sup>·R"
+        ],
+        terms: ["Угол φ", "Угловая скорость ω", "Угловое ускорение ε", "v = ωR", "a<sub>n</sub> = ω²R"]
+      },
+      {
+        id: 4,
+        title: "Законы Ньютона.",
+        summary: [
+          "1-й закон (инерции): существуют инерциальные системы отсчёта (ИСО), в которых материальная точка сохраняет состояние покоя или равномерного прямолинейного движения, если на неё не действуют силы (или их сумма равна нулю).",
+          "2-й закон (основной закон динамики): скорость изменения импульса тела равна равнодействующей всех приложенных к нему сил. При постоянной массе m ускорение пропорционально силе и обратно пропорционально массе.",
+          "3-й закон: силы, с которыми два тела действуют друг на друга, равны по модулю, противоположны по направлению и действуют вдоль одной прямой (приложены к разным телам)."
+        ],
+        formulas: [
+          "I: Σ<b>F</b> = 0 ⇒ <b>v</b> = const",
+          "II: d<b>p</b>/dt = <b>F</b> &nbsp; (при m = const: <b>F</b> = m<b>a</b>)",
+          "III: <b>F</b><sub>12</sub> = −<b>F</b><sub>21</sub>"
+        ],
+        terms: ["ИСО", "Импульс p = mv", "F = ma", "F₁₂ = −F₂₁", "Принцип суперпозиции"]
+      },
+      {
+        id: 5,
+        title: "Закон всемирного тяготения. Сила тяжести и вес. Упругие силы. Силы трения и сопротивления.",
+        summary: [
+          "Закон всемирного тяготения: любые две материальные точки притягиваются с силой, прямо пропорциональной произведению их масс и обратно пропорциональной квадрату расстояния между ними (G = 6,67·10⁻¹¹ Н·м²/кг²).",
+          "Сила тяжести F<sub>т</sub> = mg — сила притяжения тела к Земле (приложена к телу). Вес P — сила, с которой тело давит на опору или растягивает подвес.",
+          "Упругие силы возникают при деформации тел (закон Гука). Сила трения препятствует относительному перемещению соприкасающихся тел (сухое трение скольжения, покоя, качения) или движению в жидкости/газе (сопротивление среды)."
+        ],
+        formulas: [
+          "F = G·(m<sub>1</sub>m<sub>2</sub>) / r<sup>2</sup>; &nbsp; F<sub>т</sub> = m·g",
+          "Закон Гука: F<sub>упр</sub> = −k·x",
+          "Трение: F<sub>тр</sub> = μ·N; &nbsp; Сопротивление: F<sub>с</sub> = −r·v"
+        ],
+        terms: ["G = 6,67·10⁻¹¹", "Сила тяжести и вес", "Закон Гука F = −kx", "F<sub>тр</sub> = μN", "Сопротивление среды"]
+      },
+      {
+        id: 6,
+        title: "Внутренние и внешние силы. Импульс системы. Закон сохранения импульса.",
+        summary: [
+          "Внутренние силы — силы взаимодействия между телами внутри самой системы (их геометрическая сумма по 3-му закону Ньютона всегда равна нулю). Внешние силы — силы со стороны тел, не входящих в систему.",
+          "Импульс системы P — векторная сумма импульсов всех тел системы. Изменение импульса системы определяется только внешними силами.",
+          "Закон сохранения импульса: в замкнутой системе (где внешние силы отсутствуют или их сумма равна нулю) полный импульс системы остаётся постоянным."
+        ],
+        formulas: [
+          "<b>P</b> = Σ m<sub>i</sub><b>v</b><sub>i</sub>",
+          "d<b>P</b>/dt = Σ<b>F</b><sub>внеш</sub>",
+          "Если Σ<b>F</b><sub>внеш</sub> = 0 ⇒ <b>P</b> = const"
+        ],
+        terms: ["Внутренние силы", "Внешние силы", "Замкнутая система", "Импульс P", "P = const"]
+      },
+      {
+        id: 7,
+        title: "Центр инерции (центр масс) механической системы. Уравнение движения центра инерции.",
+        summary: [
+          "Центр инерции (центр масс) — воображаемая точка C, положение которой характеризует распределение масс в системе. Для однородного симметричного тела он совпадает с геометрическим центром.",
+          "Скорость центра масс равна отношению полного импульса системы к её полной массе.",
+          "Теорема о движении центра масс: центр масс системы движется как материальная точка с массой, равной массе всей системы, под действием суммы всех внешних сил."
+        ],
+        formulas: [
+          "<b>r</b><sub>c</sub> = (Σ m<sub>i</sub><b>r</b><sub>i</sub>) / M, &nbsp; где M = Σ m<sub>i</sub>",
+          "<b>P</b> = M·<b>v</b><sub>c</sub>",
+          "M·<b>a</b><sub>c</sub> = Σ<b>F</b><sub>внеш</sub>"
+        ],
+        terms: ["Центр масс r<sub>c</sub>", "M = Σm<sub>i</sub>", "P = Mv<sub>c</sub>", "Ma<sub>c</sub> = ΣF<sub>внеш</sub>"]
+      },
+      {
+        id: 8,
+        title: "Механическая работа. Мощность. Энергия.",
+        summary: [
+          "Механическая работа — скалярная величина, характеризующая передачу энергии телу силой при его перемещении. Элементарная работа dA = F·dr = F·ds·cosα.",
+          "Мощность N — скалярная величина, характеризующая быстроту совершения работы (работа в единицу времени).",
+          "Энергия — универсальная мера различных форм движения и взаимодействия материи. В механике: кинетическая энергия E<sub>к</sub> (энергия движения) и потенциальная энергия E<sub>п</sub> (энергия взаимодействия)."
+        ],
+        formulas: [
+          "dA = <b>F</b>·d<b>r</b> = F·ds·cos α; &nbsp; A = ∫<sub>1</sub><sup>2</sup> <b>F</b>·d<b>r</b>",
+          "N = dA/dt = <b>F</b>·<b>v</b>",
+          "E<sub>к</sub> = m·v<sup>2</sup> / 2; &nbsp; E<sub>п</sub>(тяж) = mgh; &nbsp; E<sub>п</sub>(упр) = kx<sup>2</sup> / 2"
+        ],
+        terms: ["Работа A [Дж]", "Мощность N [Вт]", "N = F·v", "E<sub>к</sub> = mv²/2", "E<sub>п</sub> = mgh"]
+      },
+      {
+        id: 9,
+        title: "Механическая энергия системы. Закон сохранения механической энергии системы.",
+        summary: [
+          "Консервативные силы — силы, работа которых не зависит от формы траектории, а определяется только начальным и конечным положениями (сила тяжести, упругости, кулоновская). Неконсервативные (диссипативные) — например, сила трения.",
+          "Полная механическая энергия системы равна сумме кинетической и потенциальной энергий: E = E<sub>к</sub> + E<sub>п</sub>.",
+          "Закон сохранения: в замкнутой системе, в которой действуют только консервативные силы, полная механическая энергия сохраняется. При наличии трения убыль полной энергии равна работе неконсервативных сил."
+        ],
+        formulas: [
+          "E = E<sub>к</sub> + E<sub>п</sub> = const &nbsp; (при A<sub>дисс</sub> = 0)",
+          "ΔE = E<sub>2</sub> − E<sub>1</sub> = A<sub>внеш</sub> + A<sub>неконс</sub>"
+        ],
+        terms: ["Консервативные силы", "Диссипативные силы", "E = E<sub>к</sub> + E<sub>п</sub>", "Закон сохранения энергии"]
+      },
+      {
+        id: 10,
+        title: "Момент импульса частицы. Момент силы. Момент импульса системы. Закон сохранения момента импульса.",
+        summary: [
+          "Момент импульса L материальной точки относительно полюса O — векторное произведение радиус-вектора на импульс. Момент силы M — векторное произведение радиус-вектора на силу.",
+          "Уравнение моментов: скорость изменения момента импульса системы относительно неподвижного центра равна сумме моментов всех внешних сил (моменты внутренних сил взаимно компенсируются).",
+          "Закон сохранения момента импульса: если сумма моментов внешних сил относительно оси (или точки) равна нулю, то момент импульса системы сохраняется."
+        ],
+        formulas: [
+          "<b>L</b> = [<b>r</b>, <b>p</b>] = m[<b>r</b>, <b>v</b>]; &nbsp; <b>M</b> = [<b>r</b>, <b>F</b>]",
+          "d<b>L</b>/dt = Σ<b>M</b><sub>внеш</sub>",
+          "Если Σ<b>M</b><sub>внеш</sub> = 0 ⇒ <b>L</b> = const"
+        ],
+        terms: ["Момент импульса L", "Момент силы M", "dL/dt = M", "L = const"]
+      },
+      {
+        id: 11,
+        title: "Момент инерции твердого тела. Теорема Штейнера.",
+        summary: [
+          "Момент инерции I — скалярная мера инертности тела во вращательном движении (аналог массы при поступательном). Зависит от массы и распределения этой массы относительно оси вращения.",
+          "Основные моменты инерции (относительно оси через центр масс): тонкий обруч/полый цилиндр — mR²; сплошной диск/цилиндр — ½ mR²; шар — ⅖ mR²; тонкий стержень (ось через середину) — 1/12 mL².",
+          "Теорема Штейнера (Гюйгенса–Штейнера): момент инерции тела относительно произвольной оси равен сумме момента инерции относительно параллельной оси, проходящей через центр масс, и произведения массы тела на квадрат расстояния между осями."
+        ],
+        formulas: [
+          "I = Σ m<sub>i</sub>r<sub>i</sub><sup>2</sup> = ∫ r<sup>2</sup> dm",
+          "Теорема Штейнера: I = I<sub>c</sub> + m·a<sup>2</sup>"
+        ],
+        terms: ["Момент инерции I [кг·м²]", "I<sub>диск</sub> = ½mR²", "I<sub>шар</sub> = ⅖mR²", "Теорема Штейнера", "I = I<sub>c</sub> + ma²"]
+      },
+      {
+        id: 12,
+        title: "Уравнение динамики твердого тела, вращающегося вокруг неподвижной оси.",
+        summary: [
+          "При вращении твёрдого тела вокруг неподвижной оси z момент импульса тела пропорционален угловой скорости: L<sub>z</sub> = I<sub>z</sub>·ω<sub>z</sub>.",
+          "Дифференцируя это равенство по времени при постоянном моменте инерции I = const, получаем основное уравнение динамики вращательного движения (аналог 2-го закона Ньютона F = ma).",
+          "Смысл: угловое ускорение ε прямо пропорционально результирующему моменту внешних сил и обратно пропорционально моменту инерции тела."
+        ],
+        formulas: [
+          "L<sub>z</sub> = I<sub>z</sub>·ω<sub>z</sub>",
+          "M<sub>z</sub> = dL<sub>z</sub>/dt = I<sub>z</sub>·(dω<sub>z</sub>/dt) = I<sub>z</sub>·ε<sub>z</sub>",
+          "<b>M</b> = I·<b>ε</b>"
+        ],
+        terms: ["L = Iω", "M = Iε", "Аналог F = ma", "Неподвижная ось"]
+      },
+      {
+        id: 13,
+        title: "Кинетическая энергия вращения твердого тела. Работа и мощность при вращательном движении.",
+        summary: [
+          "Кинетическая энергия вращающегося твёрдого тела складывается из энергий всех его элементарных частиц. Для тела, совершающего плоское движение (например, качение), полная энергия равна сумме поступательной и вращательной.",
+          "Элементарная работа при повороте на угол dφ равна произведению момента силы на этот угол. Мощность равна произведению момента силы на угловую скорость."
+        ],
+        formulas: [
+          "E<sub>к,вращ</sub> = I·ω<sup>2</sup> / 2",
+          "При качении: E<sub>к</sub> = m·v<sub>c</sub><sup>2</sup>/2 + I<sub>c</sub>·ω<sup>2</sup>/2",
+          "dA = M·dφ; &nbsp; N = dA/dt = M·ω"
+        ],
+        terms: ["E<sub>к</sub> = Iω²/2", "Энергия качения", "dA = M·dφ", "N = Mω"]
+      },
+      {
+        id: 14,
+        title: "Механические гармонические колебания и их характеристики.",
+        summary: [
+          "Гармоническими называют колебания, при которых колеблющаяся величина изменяется со временем по закону синуса или косинуса.",
+          "Основные характеристики: амплитуда A (макс. отклонение), циклическая частота ω₀ (рад/с), период T (время одного колебания), частота ν (число колебаний в секунду), фаза φ = ω₀t + φ₀, начальная фаза φ₀.",
+          "Скорость опережает смещение по фазе на π/2, а ускорение находится в противофазе со смещением (опережает на π)."
+        ],
+        formulas: [
+          "x(t) = A·cos(ω<sub>0</sub>t + φ<sub>0</sub>)",
+          "v(t) = dx/dt = −Aω<sub>0</sub>·sin(ω<sub>0</sub>t + φ<sub>0</sub>)",
+          "a(t) = d<sup>2</sup>x/dt<sup>2</sup> = −Aω<sub>0</sub><sup>2</sup>·cos(ω<sub>0</sub>t + φ<sub>0</sub>) = −ω<sub>0</sub><sup>2</sup>x",
+          "ω<sub>0</sub> = 2π/T = 2πν"
+        ],
+        terms: ["Амплитуда A", "Период T", "Частота ν и ω₀", "Начальная фаза φ₀", "a = −ω₀²x"]
+      },
+      {
+        id: 15,
+        title: "Пружинный, физический и математический маятник (малые колебания).",
+        summary: [
+          "Пружинный маятник — груз массой m на невесомой пружине жёсткостью k. Математический маятник — материальная точка массой m на невесомой нерастяжимой нити длиной l (при малых углах sin α ≈ α).",
+          "Физический маятник — абсолютно твёрдое тело, колеблющееся вокруг горизонтальной оси, не проходящей через его центр масс (d — расстояние от оси до центра масс).",
+          "Приведённая длина физического маятника: l<sub>пр</sub> = I / (m·d)."
+        ],
+        formulas: [
+          "Пружинный: ω<sub>0</sub> = √(k/m), &nbsp; T = 2π√(m/k)",
+          "Математический: ω<sub>0</sub> = √(g/l), &nbsp; T = 2π√(l/g)",
+          "Физический: ω<sub>0</sub> = √(mgd/I), &nbsp; T = 2π√(I / (mgd))"
+        ],
+        terms: ["Пружинный маятник", "Математический маятник", "Физический маятник", "Приведённая длина l<sub>пр</sub>"]
+      },
+      {
+        id: 16,
+        title: "Энергия гармонических колебаний. Сложение гармонических колебаний.",
+        summary: [
+          "При незатухающих гармонических колебаниях происходит периодическое превращение кинетической энергии в потенциальную и обратно. Полная энергия остаётся постоянной и пропорциональна квадрату амплитуды.",
+          "Сложение колебаний одного направления и одинаковой частоты даёт гармоническое колебание той же частоты; амплитуда находится по теореме косинусов (метод векторных диаграмм). Если частоты близки — возникают биения. Взаимно перпендикулярные колебания образуют фигуры Лиссажу."
+        ],
+        formulas: [
+          "E<sub>п</sub> = (kA<sup>2</sup>/2)·cos<sup>2</sup>(ω<sub>0</sub>t + φ<sub>0</sub>); &nbsp; E<sub>к</sub> = (mω<sub>0</sub><sup>2</sup>A<sup>2</sup>/2)·sin<sup>2</sup>(ω<sub>0</sub>t + φ<sub>0</sub>)",
+          "Полная энергия: E = kA<sup>2</sup>/2 = mω<sub>0</sub><sup>2</sup>A<sup>2</sup>/2 = const",
+          "Результ. амплитуда: A = √(A<sub>1</sub><sup>2</sup> + A<sub>2</sub><sup>2</sup> + 2A<sub>1</sub>A<sub>2</sub>cos(φ<sub>2</sub> − φ<sub>1</sub>))"
+        ],
+        terms: ["E = kA²/2", "Векторные диаграммы", "Биения", "Фигуры Лиссажу"]
+      },
+      {
+        id: 17,
+        title: "Уравнение затухающих колебаний и его решение. Коэффициент затухания. Логарифмический декремент затухания. Добротность.",
+        summary: [
+          "Из-за сил сопротивления среды (F<sub>с</sub> = −r·v) энергия колебаний постепенно убывает, амплитуда уменьшается по экспоненте.",
+          "Коэффициент затухания β = r/(2m) равен величине, обратной времени релаксации τ (время, за которое амплитуда убывает в e ≈ 2,72 раза).",
+          "Логарифмический декремент затухания δ характеризует относительное уменьшение амплитуды за один период T. Добротность Q показывает, во сколько раз энергия колебаний больше потерь энергии за период."
+        ],
+        formulas: [
+          "d<sup>2</sup>x/dt<sup>2</sup> + 2β·(dx/dt) + ω<sub>0</sub><sup>2</sup>x = 0",
+          "Решение (при β &lt; ω<sub>0</sub>): x(t) = A<sub>0</sub>·e<sup>−βt</sup>·cos(ωt + φ<sub>0</sub>), &nbsp; ω = √(ω<sub>0</sub><sup>2</sup> − β<sup>2</sup>)",
+          "δ = ln(A(t) / A(t+T)) = β·T; &nbsp; Q = π / δ = π·N<sub>e</sub>"
+        ],
+        terms: ["Коэффициент затухания β", "Время релаксации τ = 1/β", "Декремент δ = βT", "Добротность Q = π/δ"]
+      },
+      {
+        id: 18,
+        title: "Характеристики атомов и молекул. Параметры состояния. Уравнение состояния идеального газа.",
+        summary: [
+          "Количество вещества ν = m/M = N/N<sub>A</sub>, где N<sub>A</sub> = 6,02·10²³ моль⁻¹ — число Авогадро, M — молярная масса. Масса одной молекулы m₀ = M / N<sub>A</sub>.",
+          "Параметры состояния газа: давление P [Па], объём V [м³], абсолютная температура T [К] (T = t°C + 273,15).",
+          "Идеальный газ — модель газа, в которой размерами молекул и силами взаимодействия между ними (кроме упругих ударов) пренебрегают. Уравнение состояния — Менделеева–Клапейрона (R = 8,31 Дж/(моль·К))."
+        ],
+        formulas: [
+          "ν = m/M = N/N<sub>A</sub>; &nbsp; k = R/N<sub>A</sub> = 1,38·10<sup>−23</sup> Дж/К",
+          "Уравнение Менделеева–Клапейрона: P·V = (m/M)·R·T = ν·R·T",
+          "P·V / T = const &nbsp; (Клапейрона)"
+        ],
+        terms: ["Число Авогадро N<sub>A</sub>", "R = 8,31 Дж/(моль·К)", "Менделеева–Клапейрона", "PV = νRT"]
+      },
+      {
+        id: 19,
+        title: "Основное уравнение молекулярно-кинетической теории газов.",
+        summary: [
+          "Давление идеального газа возникает в результате огромного числа упругих ударов молекул о стенки сосуда.",
+          "Основное уравнение МКТ связывает макроскопический параметр (давление P) с микроскопическими (концентрация молекул n = N/V, масса молекулы m₀, средняя квадратичная скорость v<sub>кв</sub> и средняя кинетическая энергия поступательного движения молекулы ⟨E<sub>к</sub>⟩).",
+          "Температура является мерой средней кинетической энергии хаотического поступательного движения молекул."
+        ],
+        formulas: [
+          "P = (1/3)·n·m<sub>0</sub>·⟨v<sup>2</sup>⟩ = (2/3)·n·⟨E<sub>к</sub>⟩",
+          "P = n·k·T; &nbsp; ⟨E<sub>к</sub>⟩ = (3/2)·k·T",
+          "v<sub>кв</sub> = √(3kT/m<sub>0</sub>) = √(3RT/M)"
+        ],
+        terms: ["P = ⅓nm₀⟨v²⟩", "P = nkT", "⟨E<sub>к</sub>⟩ = 3/2 kT", "v<sub>кв</sub> = √(3RT/M)"]
+      },
+      {
+        id: 20,
+        title: "Изопроцессы в идеальном газе.",
+        summary: [
+          "Изопроцессы — процессы в газе неизменной массы (m = const), при которых один из параметров (P, V или T) остаётся постоянным.",
+          "1) Изотермический (T = const) — закон Бойля–Мариотта: гипербола на диаграмме (P, V). 2) Изобарический (P = const) — закон Гей-Люссака. 3) Изохорический (V = const) — закон Шарля."
+        ],
+        formulas: [
+          "Изотермический (T = const): P·V = const &nbsp; (Бойля–Мариотта)",
+          "Изобарический (P = const): V / T = const &nbsp; (Гей-Люссака)",
+          "Изохорический (V = const): P / T = const &nbsp; (Шарля)"
+        ],
+        terms: ["Бойля–Мариотта (T=const)", "Гей-Люссака (P=const)", "Шарля (V=const)", "Изотерма, изобара, изохора"]
+      },
+      {
+        id: 21,
+        title: "Работа, совершаемая системой при изменении объёма. Внутренняя энергия термодинамической системы, число степеней свободы.",
+        summary: [
+          "Работа газа при изменении объёма от V₁ до V₂ численно равна площади под кривой процесса на диаграмме (P, V). Если газ расширяется (dV &gt; 0), работа положительна.",
+          "Число степеней свободы i — число независимых координат, определяющих положение молекулы: одноатомный газ (i = 3), двухатомный жёсткий (i = 5), многоатомный (i = 6).",
+          "Внутренняя энергия U идеального газа зависит только от температуры и числа степеней свободы (закон равнораспределения энергии по степеням свободы: на каждую степень приходится ½ kT)."
+        ],
+        formulas: [
+          "dA = P·dV; &nbsp; A = ∫<sub>V<sub>1</sub></sub><sup>V<sub>2</sub></sup> P·dV",
+          "U = (i/2)·(m/M)·R·T = (i/2)·ν·R·T",
+          "ΔU = (i/2)·ν·R·ΔT = ν·C<sub>V</sub>·ΔT"
+        ],
+        terms: ["dA = PdV", "Число степеней свободы i", "i = 3, 5, 6", "U = (i/2)νRT"]
+      },
+      {
+        id: 22,
+        title: "Первое начало термодинамики. Применение первого начала термодинамики в случае изопроцессов. Адиабатический и политропический процессы.",
+        summary: [
+          "Первое начало термодинамики — закон сохранения энергии для тепловых процессов: количество теплоты Q, подведённое к системе, идёт на изменение её внутренней энергии ΔU и совершение системой работы A против внешних сил.",
+          "Адиабатический процесс (Q = 0) протекает без теплообмена с окружающей средой (уравнение Пуассона, γ = C<sub>P</sub>/C<sub>V</sub> = (i+2)/i — показатель адиабаты).",
+          "Политропический процесс — обобщённый процесс, идущий при постоянной теплоёмкости (PVⁿ = const, где n — показатель политропы)."
+        ],
+        formulas: [
+          "Q = ΔU + A &nbsp; (δQ = dU + PdV)",
+          "Изохор. (V=const): A = 0 ⇒ Q = ΔU; &nbsp; Изотерм. (T=const): ΔU = 0 ⇒ Q = A = νRT·ln(V<sub>2</sub>/V<sub>1</sub>)",
+          "Изобар. (P=const): Q = ΔU + PΔV; &nbsp; Адиабат. (Q=0): P·V<sup>γ</sup> = const, &nbsp; A = −ΔU",
+          "Политроп.: P·V<sup>n</sup> = const"
+        ],
+        terms: ["Q = ΔU + A", "Уравнение Пуассона", "PV<sup>γ</sup> = const", "Политропа PVⁿ = const"]
+      },
+      {
+        id: 23,
+        title: "Теплоёмкость. Уравнение Майера.",
+        summary: [
+          "Теплоёмкость тела C = δQ/dT [Дж/К] — теплота, необходимая для нагревания тела на 1 К. Удельная c = C/m [Дж/(кг·К)], молярная C<sub>μ</sub> = C/ν [Дж/(моль·К)].",
+          "Различают молярную теплоёмкость при постоянном объёме C<sub>V</sub> (вся теплота идёт на ΔU) и при постоянном давлении C<sub>P</sub> (часть теплоты идёт ещё и на работу расширения газа).",
+          "Уравнение Майера показывает, что C<sub>P</sub> больше C<sub>V</sub> ровно на универсальную газовую постоянную R."
+        ],
+        formulas: [
+          "C<sub>V</sub> = (i/2)·R",
+          "C<sub>P</sub> = ((i+2)/2)·R",
+          "Уравнение Майера: C<sub>P</sub> − C<sub>V</sub> = R",
+          "γ = C<sub>P</sub> / C<sub>V</sub> = (i + 2) / i"
+        ],
+        terms: ["Удельная c", "Молярная C<sub>V</sub>, C<sub>P</sub>", "Уравнение Майера", "C<sub>P</sub> − C<sub>V</sub> = R"]
+      },
+      {
+        id: 24,
+        title: "Круговой процесс (цикл). Тепловая машина. КПД тепловой машины. Цикл Карно.",
+        summary: [
+          "Круговой процесс (цикл) — процесс, при котором система возвращается в исходное состояние (ΔU = 0, поэтому A = Q<sub>1</sub> − Q<sub>2</sub>). На диаграмме (P, V) работа равна площади замкнутого контура.",
+          "Тепловая машина состоит из нагревателя (T<sub>1</sub>, отдаёт Q<sub>1</sub>), рабочего тела и холодильника (T<sub>2</sub>, получает Q<sub>2</sub>).",
+          "Цикл Карно — идеальный обратимый цикл, состоящий из двух изотерм (T<sub>1</sub>, T<sub>2</sub>) и двух адиабат. По теореме Карно, его КПД максимален для данных температур и не зависит от природы рабочего тела."
+        ],
+        formulas: [
+          "КПД: η = A / Q<sub>1</sub> = (Q<sub>1</sub> − Q<sub>2</sub>) / Q<sub>1</sub> = 1 − Q<sub>2</sub>/Q<sub>1</sub>",
+          "КПД цикла Карно: η<sub>к</sub> = (T<sub>1</sub> − T<sub>2</sub>) / T<sub>1</sub> = 1 − T<sub>2</sub>/T<sub>1</sub>"
+        ],
+        terms: ["Круговой процесс", "Тепловая машина", "КПД η = A/Q₁", "Цикл Карно", "η = 1 − T₂/T₁"]
+      }
+    ];
+
+    // Конфигурация предметов
+    const SUBJECTS = {
+      history: {
+        key: "history",
+        title: "Гісторыя беларускай дзяржаўнасці",
+        sub: "Выкладчык Кузьміч В.М. • 78 білетаў • Офлайн",
+        short: "Гісторыя (78)",
+        tickets: TICKETS,
+        storageKey: "belarus_exam_state_v1",
+        infoHtml: `
+          <p><strong>Дисциплина:</strong> История белорусской государственности (Гісторыя беларускай дзяржаўнасці)</p>
+          <p><strong>Преподаватель:</strong> Кузьміч В.М.</p>
+          <p><strong>Утверждено:</strong> заседанием кафедры 05.11.2026, Протокол № 9</p>
+          <p><strong>Всего вопросов:</strong> 78 билетов</p>
+          <p><strong>Офлайн-режим:</strong> Все данные и ваш прогресс хранятся локально в браузере телефона.</p>
+        `
+      },
+      physics: {
+        key: "physics",
+        title: "Физика — Вопросы к зачету",
+        sub: "Механика, колебания, МКТ и термодинамика • 24 вопроса",
+        short: "Физика (24)",
+        tickets: PHYSICS_TICKETS,
+        storageKey: "physics_exam_state_v1",
+        infoHtml: `
+          <p><strong>Дисциплина:</strong> Физика (зачёт)</p>
+          <p><strong>Разделы:</strong> Кинематика, динамика, вращение твёрдого тела, колебания, МКТ, термодинамика</p>
+          <p><strong>Всего вопросов:</strong> 24 билета с формулами</p>
+          <p><strong>Офлайн-режим:</strong> Все формулы и прогресс хранятся локально в браузере телефона.</p>
+        `
+      }
+    };
+
+    // State & Safe Storage (works even if localStorage is blocked in file:// or Telegram WebView)
+    const THEME_KEY = "belarus_exam_theme_v1";
+    const SUBJECT_KEY = "exam_active_subject_v1";
+
+    let currentSubject = "history";
+    let memoryFallback = { history: {}, physics: {} };
+    let statuses = {}; // { [id]: 'new' | 'progress' | 'learned' }
+    let currentFilter = "all";
+    let searchQuery = "";
+    let currentTicketId = 1;
+
+    // Quiz State
+    let quizMode = "flash"; // 'flash' | 'mcq'
+    let quizQueue = [];
+    let quizIndex = 0;
+    let mcqScore = 0;
+    let mcqAnswered = false;
+
+    function getActiveTickets() {
+      return SUBJECTS[currentSubject].tickets;
+    }
+
+    function safeGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      const savedSubj = safeGet(SUBJECT_KEY);
+      if (savedSubj && SUBJECTS[savedSubj]) {
+        currentSubject = savedSubj;
+      }
+      loadSubjectStatuses();
+
+      const savedTheme = safeGet(THEME_KEY);
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.getElementById("themeToggle").textContent = "☀️";
+      }
+    }
+
+    function loadSubjectStatuses() {
+      const key = SUBJECTS[currentSubject].storageKey;
+      try {
+        const raw = safeGet(key);
+        statuses = raw ? (JSON.parse(raw) || {}) : (memoryFallback[currentSubject] || {});
+      } catch (e) {
+        statuses = memoryFallback[currentSubject] || {};
+      }
+      memoryFallback[currentSubject] = statuses;
+    }
+
+    function saveState() {
+      memoryFallback[currentSubject] = statuses;
+      try {
+        safeSet(SUBJECTS[currentSubject].storageKey, JSON.stringify(statuses));
+      } catch (e) {}
+    }
+
+    function switchSubject(subjKey) {
+      if (!SUBJECTS[subjKey] || subjKey === currentSubject) return;
+      currentSubject = subjKey;
+      safeSet(SUBJECT_KEY, subjKey);
+      loadSubjectStatuses();
+
+      document.querySelectorAll("#subjectSwitch .subj-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.subject === subjKey);
+      });
+
+      const cfg = SUBJECTS[subjKey];
+      document.getElementById("brandTitle").textContent = cfg.title;
+      document.getElementById("brandSub").textContent = cfg.sub;
+      document.getElementById("examInfoText").innerHTML = cfg.infoHtml;
+
+      const allChip = document.querySelector('#filterBar .chip[data-filter="all"]');
+      if (allChip) allChip.textContent = `Все (${cfg.tickets.length})`;
+
+      const quizAllOpt = document.querySelector('#quizScope option[value="all"]');
+      if (quizAllOpt) quizAllOpt.textContent = `Все ${cfg.tickets.length} вопросов (случайный порядок)`;
+
+      // Reset filters & search
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearch").style.display = "none";
+      currentFilter = "all";
+      document.querySelectorAll("#filterBar .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+
+      populateSingleSelect();
+      updateProgressUI();
+      renderTicketList();
+      quizQueue = [];
+      switchView("home");
+      showToast(`Предмет: ${cfg.short}`);
+    }
+
+    function getStatus(id) {
+      return statuses[id] || "new";
+    }
+
+    function setStatus(id, st) {
+      if (st === "new") {
+        delete statuses[id];
+      } else {
+        statuses[id] = st;
+      }
+      saveState();
+      updateProgressUI();
+      renderTicketList();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function badgeInfo(st) {
+      if (st === "learned") return { text: "Выучено", cls: "badge-learned" };
+      if (st === "progress") return { text: "В процессе", cls: "badge-progress" };
+      return { text: "Не выучено", cls: "badge-new" };
+    }
+
+    // Navigation
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      if (viewName === "quiz" && quizQueue.length === 0) {
+        buildQuizQueue();
+      }
+      if (viewName === "stats") {
+        updateProgressUI();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Progress Calculation
+    function updateProgressUI() {
+      const list = getActiveTickets();
+      let learned = 0, progress = 0;
+      list.forEach(t => {
+        const st = getStatus(t.id);
+        if (st === "learned") learned++;
+        else if (st === "progress") progress++;
+      });
+      const total = list.length;
+      const unlearned = total - learned - progress;
+      const pct = total ? Math.round((learned / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${learned} / ${total} (${pct}%)`;
+      document.getElementById("barLearned").style.width = `${(learned / total) * 100}%`;
+      document.getElementById("barProgress").style.width = `${(progress / total) * 100}%`;
+      document.getElementById("countLearned").textContent = learned;
+      document.getElementById("countProgress").textContent = progress;
+      document.getElementById("countNew").textContent = unlearned;
+
+      document.getElementById("statLearned").textContent = learned;
+      document.getElementById("statProgress").textContent = progress;
+      document.getElementById("statNew").textContent = unlearned;
+    }
+
+    // Render Ticket List
+    function renderTicketList() {
+      const container = document.getElementById("ticketList");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = getActiveTickets().filter(t => {
+        const st = getStatus(t.id);
+        if (currentFilter !== "all" && st !== currentFilter) return false;
+        if (!q) return true;
+        return (
+          String(t.id).includes(q) ||
+          t.title.toLowerCase().includes(q) ||
+          t.terms.some(term => term.toLowerCase().includes(q))
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card empty-state">Билеты по вашему запросу не найдены.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => {
+        const st = getStatus(t.id);
+        const bi = badgeInfo(st);
+        return `
+          <article class="ticket-card status-${st}" data-id="${t.id}">
+            <div class="ticket-num">${t.id}</div>
+            <div class="ticket-body">
+              <div class="ticket-title">${escapeHtml(t.title)}</div>
+              <span class="badge ${bi.cls}">${bi.text}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".ticket-card").forEach(card => {
+        card.addEventListener("click", () => {
+          openStudyTicket(Number(card.dataset.id));
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Open Study View
+    function openStudyTicket(id) {
+      const list = getActiveTickets();
+      const ticket = list.find(t => t.id === id);
+      if (!ticket) return;
+      currentTicketId = id;
+
+      document.getElementById("studyNum").textContent = `Билет № ${ticket.id} из ${list.length}`;
+      document.getElementById("studyTitle").textContent = ticket.title;
+
+      let summaryHtml = ticket.summary.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+      if (ticket.formulas && ticket.formulas.length > 0) {
+        summaryHtml += `<div class="section-label" style="margin-top:12px;">Основные формулы</div>` +
+          ticket.formulas.map(f => `<div class="formula-box">${f}</div>`).join("");
+      }
+      document.getElementById("studySummary").innerHTML = summaryHtml;
+      document.getElementById("studyTerms").innerHTML = ticket.terms.map(term => `<span class="term-tag">${term}</span>`).join("");
+
+      updateStudyStatusButtons();
+
+      document.getElementById("prevTicketBtn").disabled = id <= 1;
+      document.getElementById("nextTicketBtn").disabled = id >= list.length;
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-study").classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateStudyStatusButtons() {
+      const st = getStatus(currentTicketId);
+      const bi = badgeInfo(st);
+      const badge = document.getElementById("studyBadge");
+      badge.textContent = bi.text;
+      badge.className = "badge " + bi.cls;
+
+      document.getElementById("markLearnedBtn").className = "status-btn" + (st === "learned" ? " selected-learned" : "");
+      document.getElementById("markProgressBtn").className = "status-btn" + (st === "progress" ? " selected-progress" : "");
+      document.getElementById("markNewBtn").className = "status-btn" + (st === "new" ? " selected-new" : "");
+    }
+
+    // Populate single ticket select
+    function populateSingleSelect() {
+      const sel = document.getElementById("quizSingleSelect");
+      sel.innerHTML = getActiveTickets().map(t => `<option value="${t.id}">Билет №${t.id}: ${escapeHtml(t.title.slice(0, 56))}...</option>`).join("");
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Quiz Engine
+    function buildQuizQueue() {
+      const list = getActiveTickets();
+      const scope = document.getElementById("quizScope").value;
+      let pool = [];
+      if (scope === "all") {
+        pool = shuffle(list);
+      } else if (scope === "progress") {
+        pool = shuffle(list.filter(t => getStatus(t.id) === "progress"));
+      } else if (scope === "unlearned") {
+        pool = shuffle(list.filter(t => getStatus(t.id) !== "learned"));
+      } else if (scope === "single") {
+        const id = Number(document.getElementById("quizSingleSelect").value);
+        const t = list.find(x => x.id === id);
+        if (t) pool = [t];
+      }
+
+      quizQueue = pool;
+      quizIndex = 0;
+      mcqScore = 0;
+      renderQuizCurrent();
+    }
+
+    function renderQuizCurrent() {
+      const empty = document.getElementById("quizEmpty");
+      const flashArea = document.getElementById("flashcardArea");
+      const mcqArea = document.getElementById("mcqArea");
+
+      if (quizQueue.length === 0) {
+        empty.style.display = "block";
+        flashArea.style.display = "none";
+        mcqArea.style.display = "none";
+        return;
+      }
+
+      empty.style.display = "none";
+      const ticket = quizQueue[quizIndex];
+
+      if (quizMode === "flash") {
+        flashArea.style.display = "block";
+        mcqArea.style.display = "none";
+        document.getElementById("flashCounter").textContent = `Карта ${quizIndex + 1} / ${quizQueue.length}`;
+        document.getElementById("flashTicketTag").textContent = `Билет № ${ticket.id}`;
+        document.getElementById("flashQuestion").textContent = ticket.title;
+        let fHtml = ticket.summary.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+        if (ticket.formulas && ticket.formulas.length > 0) {
+          fHtml += ticket.formulas.map(f => `<div class="formula-box" style="font-size:14px;">${f}</div>`).join("");
+        }
+        document.getElementById("flashSummary").innerHTML = fHtml;
+        document.getElementById("flashTerms").innerHTML = ticket.terms.map(term => `<span class="term-tag">${term}</span>`).join("");
+        document.getElementById("flashAnswer").classList.remove("show");
+        document.getElementById("revealAnswerBtn").style.display = "inline-flex";
+      } else {
+        flashArea.style.display = "none";
+        mcqArea.style.display = "block";
+        mcqAnswered = false;
+        document.getElementById("mcqCounter").textContent = `Вопрос ${quizIndex + 1} / ${quizQueue.length}`;
+        document.getElementById("mcqScore").textContent = `Счёт: ${mcqScore}`;
+        document.getElementById("mcqTag").textContent = `Определите билет по ключевым фактам`;
+        document.getElementById("mcqPrompt").innerHTML = `Ключевые термины / формулы: ${ticket.terms.join(" • ")}`;
+        document.getElementById("mcqFeedback").textContent = "";
+        document.getElementById("mcqNextBtn").style.display = "none";
+
+        const distractors = shuffle(getActiveTickets().filter(t => t.id !== ticket.id)).slice(0, 3);
+        const options = shuffle([ticket, ...distractors]);
+
+        const optWrap = document.getElementById("mcqOptions");
+        optWrap.innerHTML = options.map(opt => `
+          <button class="mcq-option" data-id="${opt.id}">
+            <strong>№${opt.id}.</strong> ${escapeHtml(opt.title)}
+          </button>
+        `).join("");
+
+        optWrap.querySelectorAll(".mcq-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (mcqAnswered) return;
+            mcqAnswered = true;
+            const chosenId = Number(btn.dataset.id);
+            const isCorrect = chosenId === ticket.id;
+
+            optWrap.querySelectorAll(".mcq-option").forEach(b => {
+              const bid = Number(b.dataset.id);
+              if (bid === ticket.id) b.classList.add("correct");
+              else if (bid === chosenId && !isCorrect) b.classList.add("wrong");
+            });
+
+            if (isCorrect) {
+              mcqScore++;
+              document.getElementById("mcqScore").textContent = `Счёт: ${mcqScore}`;
+              document.getElementById("mcqFeedback").style.color = "var(--green)";
+              document.getElementById("mcqFeedback").textContent = "✅ Верно! Отличная память.";
+            } else {
+              document.getElementById("mcqFeedback").style.color = "var(--red)";
+              document.getElementById("mcqFeedback").textContent = `❌ Неверно. Правильный ответ: Билет №${ticket.id}.`;
+            }
+            document.getElementById("mcqNextBtn").style.display = "inline-flex";
+          });
+        });
+      }
+    }
+
+    function nextQuizCard() {
+      if (quizQueue.length === 0) return;
+      if (quizIndex < quizQueue.length - 1) {
+        quizIndex++;
+        renderQuizCurrent();
+      } else {
+        showToast("Проверка завершена! Перемешиваем заново.");
+        quizIndex = 0;
+        quizQueue = shuffle(quizQueue);
+        renderQuizCurrent();
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#subjectSwitch .subj-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        safeSet(THEME_KEY, "light");
+        document.getElementById("themeToggle").textContent = "🌙";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        safeSet(THEME_KEY, "dark");
+        document.getElementById("themeToggle").textContent = "☀️";
+      }
+    });
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // Search
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      clearSearch.style.display = searchQuery ? "block" : "none";
+      renderTicketList();
+    });
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearch.style.display = "none";
+      renderTicketList();
+    });
+
+    // Filters
+    document.querySelectorAll("#filterBar .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filterBar .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderTicketList();
+      });
+    });
+
+    // Study Controls
+    document.getElementById("backToListBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("prevTicketBtn").addEventListener("click", () => {
+      if (currentTicketId > 1) openStudyTicket(currentTicketId - 1);
+    });
+    document.getElementById("nextTicketBtn").addEventListener("click", () => {
+      if (currentTicketId < getActiveTickets().length) openStudyTicket(currentTicketId + 1);
+    });
+
+    ["markLearnedBtn", "markProgressBtn", "markNewBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        const st = e.currentTarget.dataset.status;
+        setStatus(currentTicketId, st);
+        updateStudyStatusButtons();
+        showToast(st === "learned" ? "Отмечено: Выучил ✅" : st === "progress" ? "Отмечено: Повторить 🔁" : "Отмечено: Не знаю ❌");
+      });
+    });
+
+    document.getElementById("quizThisTicketBtn").addEventListener("click", () => {
+      document.getElementById("quizScope").value = "single";
+      document.getElementById("quizSingleWrap").style.display = "block";
+      document.getElementById("quizSingleSelect").value = String(currentTicketId);
+      quizMode = "flash";
+      document.getElementById("modeFlashBtn").classList.add("btn-primary");
+      document.getElementById("modeMcqBtn").classList.remove("btn-primary");
+      buildQuizQueue();
+      switchView("quiz");
+    });
+
+    // Quiz Controls
+    document.getElementById("modeFlashBtn").addEventListener("click", () => {
+      quizMode = "flash";
+      document.getElementById("modeFlashBtn").classList.add("btn-primary");
+      document.getElementById("modeMcqBtn").classList.remove("btn-primary");
+      renderQuizCurrent();
+    });
+
+    document.getElementById("modeMcqBtn").addEventListener("click", () => {
+      quizMode = "mcq";
+      document.getElementById("modeMcqBtn").classList.add("btn-primary");
+      document.getElementById("modeFlashBtn").classList.remove("btn-primary");
+      renderQuizCurrent();
+    });
+
+    document.getElementById("quizScope").addEventListener("change", (e) => {
+      document.getElementById("quizSingleWrap").style.display = e.target.value === "single" ? "block" : "none";
+      buildQuizQueue();
+    });
+
+    document.getElementById("quizSingleSelect").addEventListener("change", buildQuizQueue);
+    document.getElementById("startQuizBtn").addEventListener("click", buildQuizQueue);
+
+    document.getElementById("revealAnswerBtn").addEventListener("click", () => {
+      document.getElementById("flashAnswer").classList.add("show");
+      document.getElementById("revealAnswerBtn").style.display = "none";
+    });
+
+    document.getElementById("flashRateLearned").addEventListener("click", () => {
+      const t = quizQueue[quizIndex];
+      setStatus(t.id, "learned");
+      showToast(`Билет №${t.id}: Выучил ✅`);
+      nextQuizCard();
+    });
+
+    document.getElementById("flashRateProgress").addEventListener("click", () => {
+      const t = quizQueue[quizIndex];
+      setStatus(t.id, "progress");
+      showToast(`Билет №${t.id}: Повторить 🔁`);
+      nextQuizCard();
+    });
+
+    document.getElementById("flashRateNew").addEventListener("click", () => {
+      const t = quizQueue[quizIndex];
+      setStatus(t.id, "new");
+      showToast(`Билет №${t.id}: На доучивание ❌`);
+      nextQuizCard();
+    });
+
+    document.getElementById("mcqNextBtn").addEventListener("click", nextQuizCard);
+
+    // Stats Controls
+    document.getElementById("randomStudyBtn").addEventListener("click", () => {
+      const list = getActiveTickets();
+      const rnd = list[Math.floor(Math.random() * list.length)];
+      openStudyTicket(rnd.id);
+    });
+
+    // Export / Import Progress
+    const transferBox = document.getElementById("transferBox");
+    const applyImportBtn = document.getElementById("applyImportBtn");
+
+    document.getElementById("exportProgressBtn").addEventListener("click", () => {
+      const data = {
+        history: JSON.parse(safeGet(SUBJECTS.history.storageKey) || "{}"),
+        physics: JSON.parse(safeGet(SUBJECTS.physics.storageKey) || "{}")
+      };
+      const code = JSON.stringify(data);
+      transferBox.style.display = "block";
+      applyImportBtn.style.display = "none";
+      transferBox.value = code;
+      transferBox.select();
+      try {
+        document.execCommand("copy");
+        showToast("Код прогресса скопирован!");
+      } catch (e) {
+        showToast("Выделите и скопируйте код вручную");
+      }
+    });
+
+    document.getElementById("importProgressBtn").addEventListener("click", () => {
+      transferBox.style.display = "block";
+      applyImportBtn.style.display = "inline-flex";
+      transferBox.value = "";
+      transferBox.focus();
+    });
+
+    applyImportBtn.addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(transferBox.value.trim());
+        if (parsed.history && typeof parsed.history === "object") {
+          safeSet(SUBJECTS.history.storageKey, JSON.stringify(parsed.history));
+        }
+        if (parsed.physics && typeof parsed.physics === "object") {
+          safeSet(SUBJECTS.physics.storageKey, JSON.stringify(parsed.physics));
+        }
+        loadSubjectStatuses();
+        updateProgressUI();
+        renderTicketList();
+        transferBox.style.display = "none";
+        applyImportBtn.style.display = "none";
+        showToast("Прогресс успешно загружен ✅");
+      } catch (e) {
+        showToast("Ошибка: неверный код прогресса");
+      }
+    });
+
+    const modal = document.getElementById("confirmModal");
+    document.getElementById("resetProgressBtn").addEventListener("click", () => modal.classList.add("show"));
+    document.getElementById("cancelResetBtn").addEventListener("click", () => modal.classList.remove("show"));
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      statuses = {};
+      saveState();
+      updateProgressUI();
+      renderTicketList();
+      modal.classList.remove("show");
+      showToast("Прогресс сброшен");
+    });
+
+    // Init
+    loadState();
+    document.querySelectorAll("#subjectSwitch .subj-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.subject === currentSubject);
+    });
+    const initCfg = SUBJECTS[currentSubject];
+    document.getElementById("brandTitle").textContent = initCfg.title;
+    document.getElementById("brandSub").textContent = initCfg.sub;
+    document.getElementById("examInfoText").innerHTML = initCfg.infoHtml;
+    const initAllChip = document.querySelector('#filterBar .chip[data-filter="all"]');
+    if (initAllChip) initAllChip.textContent = `Все (${initCfg.tickets.length})`;
+    const initQuizAllOpt = document.querySelector('#quizScope option[value="all"]');
+    if (initQuizAllOpt) initQuizAllOpt.textContent = `Все ${initCfg.tickets.length} вопросов (случайный порядок)`;
+
+    populateSingleSelect();
+    updateProgressUI();
+    renderTicketList();
+  </script>
+</body>
+</html>
